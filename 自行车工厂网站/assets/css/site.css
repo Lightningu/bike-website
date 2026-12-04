@@ -844,7 +844,6 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 .contact-row b { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 400; margin-bottom: 3px; }
 .contact-row a, .contact-row span { color: var(--muted); font-size: 14px; }
 .contact-row a:hover { color: var(--fg); }
-.map-embed { border: 1px solid var(--line); background: var(--panel); aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--faint); font-size: 13px; }
 @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
 
 /* ---------- misc ---------- */
@@ -958,12 +957,8 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   .about-grid { grid-template-columns: 1fr !important; }
 }
 
-/* ---------- contact rows / map ---------- */
+/* ---------- contact rows ---------- */
 .contact-card .nap { border-top: 0; padding-top: 0; }
-
-@media (max-width: 900px) {
-  .map-embed { aspect-ratio: 4 / 3; }
-}
 
 /* ---------- vector artwork sizing ---------- */
 .imgwrap > svg,
