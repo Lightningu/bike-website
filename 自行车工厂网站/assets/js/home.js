@@ -4,7 +4,9 @@
 
 (function () {
   const lang = () => window.KIDRIDER_LANG || "zh";
-  const t = (zh, en) => (lang() === "zh" ? zh : en);
+  // Delegates to the shared three-way translator in site.js (which also
+  // falls back to the RU dictionary for strings that are not passed inline).
+  const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
 
   const catName = (id) => {
     const c = CATEGORY_BY_ID[id];

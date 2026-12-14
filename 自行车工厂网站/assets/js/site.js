@@ -1,7 +1,7 @@
 /* ==========================================================================
    KIDRIDER — shared site behaviour
    • injects the header / footer / icon sprite
-   • bilingual switch (中文 / EN) with localStorage memory
+   • trilingual switch (中文 / EN / RU) with localStorage memory
    • mobile menu, scroll reveals, inquiry form, photo fallbacks
    ========================================================================== */
 
@@ -12,15 +12,18 @@
   function readStoredLang() {
     try {
       const saved = localStorage.getItem(STORE_KEY);
-      if (saved === "zh" || saved === "en") return saved;
+      if (saved === "zh" || saved === "en" || saved === "ru") return saved;
     } catch (e) { /* storage may be blocked */ }
     // window.name survives same-tab navigation even when file:// origins are isolated
-    const m = /(?:^|;)kidrider-lang=(zh|en)(?:;|$)/.exec(window.name || "");
+    const m = /(?:^|;)kidrider-lang=(zh|en|ru)(?:;|$)/.exec(window.name || "");
     return m ? m[1] : null;
   }
 
   let lang = readStoredLang();
-  if (!lang) lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+  if (!lang) {
+    const nav = (navigator.language || "zh").toLowerCase();
+    lang = nav.startsWith("zh") ? "zh" : (nav.startsWith("ru") ? "ru" : "en");
+  }
   window.KIDRIDER_LANG = lang;
 
   /* ---------------- icons ---------------- */
@@ -49,62 +52,66 @@
 
   /* ---------------- header ---------------- */
   const NAV = [
-    ["products.html", "products", "产品", "Products"],
-    ["why-us.html", "why", "为什么选小骑士", "Why KIDRIDER"],
-    ["about.html", "about", "关于我们", "About"],
-    ["process.html", "process", "下单流程", "How to order"],
-    ["contact.html", "contact", "联系我们", "Contact"]
+    ["products.html", "products", "产品", "Products", "Продукция"],
+    ["why-us.html", "why", "为什么选小骑士", "Why KIDRIDER", "Почему KIDRIDER"],
+    ["about.html", "about", "关于我们", "About", "О нас"],
+    ["process.html", "process", "下单流程", "How to order", "Как заказать"],
+    ["contact.html", "contact", "联系我们", "Contact", "Контакты"]
   ];
 
-  const linksHtml = NAV.map(([href, key, zh, en]) => {
+  const linksHtml = NAV.map(([href, key, zh, en, ru]) => {
     const cur = page === key || (key === "products" && page === "product");
-    return `<a href="${href}" data-zh="${zh}" data-en="${en}"${cur ? ' aria-current="page"' : ""}>${zh}</a>`;
+    return `<a href="${href}" data-zh="${zh}" data-en="${en}" data-ru="${ru}"${cur ? ' aria-current="page"' : ""}>${zh}</a>`;
   }).join("");
+
+  const langSwitch = `
+          <button type="button" data-lang="en" aria-label="English">EN</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" data-lang="zh" aria-label="中文">中文</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" data-lang="ru" aria-label="Русский">RU</button>`;
 
   const header = `
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="KIDRIDER 小骑士童车">
+      <a class="brand" href="index.html" aria-label="KIDRIDER 小骑士童车"
+         data-zh-aria="KIDRIDER 小骑士童车" data-en-aria="KIDRIDER children's bikes" data-ru-aria="KIDRIDER — детские велосипеды">
         <svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>
         <span class="brand-word">KIDRIDER</span>
-        <span class="brand-cn" data-zh="小骑士" data-en="KIDS BIKES">小骑士</span>
+        <span class="brand-cn" data-zh="小骑士" data-en="KIDS BIKES" data-ru="ДЕТСКИЕ ВЕЛОСИПЕДЫ">小骑士</span>
       </a>
-      <nav class="nav-links" aria-label="主导航">${linksHtml}</nav>
-      <div class="lang" aria-label="Language">
-        <button type="button" data-lang="en" aria-label="English">EN</button>
-        <span class="sep" aria-hidden="true">/</span>
-        <button type="button" data-lang="zh" aria-label="中文">中文</button>
+      <nav class="nav-links" aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main navigation" data-ru-aria="Основная навигация">${linksHtml}</nav>
+      <div class="lang" aria-label="Language" data-zh-aria="语言" data-en-aria="Language" data-ru-aria="Язык">${langSwitch}
       </div>
-      <a class="btn btn-primary" href="contact.html" data-zh="获取报价" data-en="Get a quote">获取报价</a>
+      <a class="btn btn-primary" href="contact.html" data-zh="获取报价" data-en="Get a quote" data-ru="Получить цену">获取报价</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        <span class="visually-hidden" data-zh="菜单" data-en="Menu">菜单</span>
+        <span class="visually-hidden" data-zh="菜单" data-en="Menu" data-ru="Меню">菜单</span>
       </button>
     </div>
     <div class="nav-menu" id="nav-menu">
       <ul>
-        ${NAV.map(([href, key, zh, en]) => {
+        ${NAV.map(([href, key, zh, en, ru]) => {
           const cur = page === key || (key === "products" && page === "product");
-          return `<li><a href="${href}" data-zh="${zh}" data-en="${en}"${cur ? ' aria-current="page"' : ""}>${zh}</a></li>`;
+          return `<li><a href="${href}" data-zh="${zh}" data-en="${en}" data-ru="${ru}"${cur ? ' aria-current="page"' : ""}>${zh}</a></li>`;
         }).join("")}
         <li class="menu-lang">
-          <div class="lang">
-            <button type="button" data-lang="en">EN</button><span class="sep">/</span><button type="button" data-lang="zh">中文</button>
+          <div class="lang">${langSwitch}
           </div>
         </li>
-        <li class="menu-cta"><a class="btn btn-primary" href="contact.html" data-zh="获取报价" data-en="Get a quote">获取报价</a></li>
+        <li class="menu-cta"><a class="btn btn-primary" href="contact.html" data-zh="获取报价" data-en="Get a quote" data-ru="Получить цену">获取报价</a></li>
       </ul>
     </div>
   </header>`;
 
   /* ---------------- footer ---------------- */
   const footerLinks = [
-    ["about.html", "关于小骑士", "About KIDRIDER"],
-    ["why-us.html", "为什么选我们", "Why choose us"],
-    ["process.html", "下单流程", "How to order"],
-    ["products.html#catalogue", "产品目录", "Catalogue"],
-    ["faq.html", "常见问题", "FAQ"],
-    ["contact.html", "获取报价", "Get a quote"]
+    ["about.html", "关于小骑士", "About KIDRIDER", "О KIDRIDER"],
+    ["why-us.html", "为什么选我们", "Why choose us", "Почему мы"],
+    ["process.html", "下单流程", "How to order", "Как заказать"],
+    ["products.html#catalogue", "产品目录", "Catalogue", "Каталог"],
+    ["faq.html", "常见问题", "FAQ", "Частые вопросы"],
+    ["contact.html", "获取报价", "Get a quote", "Получить предложение"]
   ];
 
   const footer = `
@@ -117,27 +124,28 @@
             <span class="brand-word">KIDRIDER</span>
           </a>
           <p class="plate-cap" data-zh="12–26 英寸儿童自行车、平衡车与儿童变速车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。"
-             data-en="Children's bikes, balance bikes and kids' geared bikes from 12 to 26 inches. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs.">12–26 英寸儿童自行车、平衡车与儿童变速车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
+             data-en="Children's bikes, balance bikes and kids' geared bikes from 12 to 26 inches. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs."
+             data-ru="Детские велосипеды, беговелы и модели с передачами 12–26 дюймов. Напрямую с фабрики в Пинсяне, Хэбэй; OEM / ODM и сборные контейнеры.">12–26 英寸儿童自行车、平衡车与儿童变速车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
         </div>
         <div class="foot-cols">
           <div class="foot-col">
-            <h4 data-zh="产品线" data-en="Product lines">产品线</h4>
+            <h4 data-zh="产品线" data-en="Product lines" data-ru="Линейки продукции">产品线</h4>
             <ul>
-              ${CATEGORIES.map((c) => `<li><a href="products.html#${c.id}" data-zh="${c.zh}" data-en="${c.en}">${c.zh}</a></li>`).join("")}
-              <li><a href="products.html" data-zh="完整目录" data-en="Full range">完整目录</a></li>
+              ${CATEGORIES.map((c) => `<li><a href="products.html#${c.id}" data-zh="${c.zh}" data-en="${c.en}" data-ru="${c.ru}">${c.zh}</a></li>`).join("")}
+              <li><a href="products.html" data-zh="完整目录" data-en="Full range" data-ru="Полный каталог">完整目录</a></li>
             </ul>
           </div>
           <div class="foot-col">
-            <h4 data-zh="网站" data-en="Company">网站</h4>
+            <h4 data-zh="网站" data-en="Company" data-ru="Компания">网站</h4>
             <ul>
-              ${footerLinks.map(([href, zh, en]) => `<li><a href="${href}" data-zh="${zh}" data-en="${en}">${zh}</a></li>`).join("")}
+              ${footerLinks.map(([href, zh, en, ru]) => `<li><a href="${href}" data-zh="${zh}" data-en="${en}" data-ru="${ru}">${zh}</a></li>`).join("")}
             </ul>
           </div>
           <div class="foot-col">
-            <h4 data-zh="联系方式" data-en="Contact">联系方式</h4>
+            <h4 data-zh="联系方式" data-en="Contact" data-ru="Контакты">联系方式</h4>
             <ul>
-              <li><span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}">${SITE.company.zh}</span></li>
-              <li><span data-zh="${SITE.address.zh}" data-en="${SITE.address.en}">${SITE.address.zh}</span></li>
+              <li><span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}" data-ru="${SITE.company.ru}">${SITE.company.zh}</span></li>
+              <li><span data-zh="${SITE.address.zh}" data-en="${SITE.address.en}" data-ru="${SITE.address.ru}">${SITE.address.zh}</span></li>
               <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
               <li><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li>
               <li><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -146,42 +154,67 @@
         </div>
       </div>
       <div class="foot-legal">
-        <span class="plate-cap">© <span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}">${SITE.company.zh}</span></span>
-        <span class="plate-cap"><a href="privacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a> · <a href="terms.html" data-zh="销售条款" data-en="Terms of sale">销售条款</a></span>
+        <span class="plate-cap">© <span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}" data-ru="${SITE.company.ru}">${SITE.company.zh}</span></span>
+        <span class="plate-cap"><a href="privacy.html" data-zh="隐私政策" data-en="Privacy" data-ru="Конфиденциальность">隐私政策</a> · <a href="terms.html" data-zh="销售条款" data-en="Terms of sale" data-ru="Условия продажи">销售条款</a></span>
       </div>
     </div>
   </footer>
   <a class="wa-float" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">
     <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-    <span data-zh="WhatsApp 咨询" data-en="WhatsApp">WhatsApp 咨询</span>
+    <span data-zh="WhatsApp 咨询" data-en="WhatsApp" data-ru="Написать в WhatsApp">WhatsApp 咨询</span>
   </a>`;
 
   /* ---------------- language ---------------- */
+  const LANGS = ["zh", "en", "ru"];
+  const HTML_LANG = { zh: "zh-CN", en: "en", ru: "ru" };
+  const TITLE_CAP = { zh: "Zh", en: "En", ru: "Ru" };
+  const RU = () => window.RU || {};
+
+  // data-ru / data-ru-ph / data-ru-aria win; otherwise use the shared RU
+  // dictionary keyed by the Chinese source string; otherwise fall back to EN.
+  function localized(el, base, zh, lang, fallbackAttr) {
+    if (lang === "ru") {
+      const direct = el.getAttribute(base + "ru" + (fallbackAttr || ""));
+      if (direct != null) return direct;
+      const dict = RU();
+      if (dict[zh] != null) return dict[zh];
+      return el.getAttribute(base + "en" + (fallbackAttr || ""));
+    }
+    return el.getAttribute(base + lang + (fallbackAttr || ""));
+  }
+
   function setLang(next, silent) {
-    lang = next === "en" ? "en" : "zh";
+    lang = LANGS.indexOf(next) !== -1 ? next : "zh";
     window.KIDRIDER_LANG = lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* ignore */ }
     window.name = "kidrider-lang=" + lang;
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = HTML_LANG[lang];
+
     document.querySelectorAll("[data-zh]").forEach((el) => {
-      const val = el.getAttribute("data-" + lang);
+      const zh = el.getAttribute("data-zh");
+      const val = localized(el, "data-", zh, lang, "");
       if (val != null) el.innerHTML = val;
     });
     document.querySelectorAll("[data-zh-ph]").forEach((el) => {
-      const val = el.getAttribute("data-" + lang + "-ph");
+      const zh = el.getAttribute("data-zh-ph");
+      const val = localized(el, "data-", zh, lang, "-ph");
       if (val != null) el.setAttribute("placeholder", val);
     });
     document.querySelectorAll("[data-zh-aria]").forEach((el) => {
-      const val = el.getAttribute("data-" + lang + "-aria");
+      const zh = el.getAttribute("data-zh-aria");
+      const val = localized(el, "data-", zh, lang, "-aria");
       if (val != null) el.setAttribute("aria-label", val);
     });
     document.querySelectorAll(".lang button[data-lang]").forEach((b) => {
       b.classList.toggle("is-on", b.dataset.lang === lang);
     });
-    if (document.body.dataset["title" + (lang === "zh" ? "Zh" : "En")]) {
-      document.title = document.body.dataset["title" + (lang === "zh" ? "Zh" : "En")];
-    }
-    const desc = document.body.dataset["desc" + (lang === "zh" ? "Zh" : "En")];
+
+    const cap = TITLE_CAP[lang];
+    let title = document.body.dataset["title" + cap];
+    if (lang === "ru" && !title) title = RU()[document.body.dataset.titleZh];
+    if (title) document.title = title;
+    let desc = document.body.dataset["desc" + cap];
+    if (lang === "ru" && !desc) desc = RU()[document.body.dataset.descZh];
     if (desc) {
       let m = document.querySelector('meta[name="description"]');
       if (m) m.setAttribute("content", desc);
@@ -189,7 +222,23 @@
     if (!silent) document.dispatchEvent(new CustomEvent("kidrider:lang", { detail: { lang } }));
   }
   window.setLang = setLang;
-  window.t = (zh, en) => (window.KIDRIDER_LANG === "zh" ? zh : en);
+  window.t = (zh, en, ru) => {
+    const l = window.KIDRIDER_LANG;
+    if (l === "zh") return zh;
+    if (l === "ru") {
+      if (ru != null) return ru;
+      const dict = window.RU || {};
+      return dict[zh] != null ? dict[zh] : en;
+    }
+    return en;
+  };
+  window.L = (obj) => {
+    if (typeof obj === "string" || obj == null) return obj == null ? "" : obj;
+    const l = window.KIDRIDER_LANG;
+    if (obj[l] != null) return obj[l];
+    if (l === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
+    return obj.zh || "";
+  };
 
   /* ---------------- mount ---------------- */
   document.body.insertAdjacentHTML("afterbegin", SPRITE);
@@ -287,7 +336,8 @@
       if (!ok) {
         setFormStatus(status, t(
           "请填写姓名、有效邮箱和留言内容。",
-          "Please add your name, a valid email address and a message."
+          "Please add your name, a valid email address and a message.",
+          "Укажите имя, корректный email и сообщение."
         ), "error");
         if (firstBad) firstBad.focus();
         return;
@@ -311,7 +361,7 @@
       if (button) {
         button.disabled = true;
         button.setAttribute("aria-busy", "true");
-        button.textContent = t("发送中…", "Sending…");
+        button.textContent = t("发送中…", "Sending…", "Отправка…");
       }
 
       try {
@@ -325,7 +375,8 @@
         if (res.ok && (json.success === true || json.success === "true")) {
           setFormStatus(status, t(
             `询盘已发送，我们会在 24 小时内回复。如需更快，可直接 <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp 联系我们</a>。`,
-            `Your inquiry has been sent — we'll reply within 24 hours. For a faster answer, <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">message us on WhatsApp</a>.`
+            `Your inquiry has been sent — we'll reply within 24 hours. For a faster answer, <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">message us on WhatsApp</a>.`,
+            `Запрос отправлен — ответим в течение 24 часов. Для более быстрого ответа <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.`
           ), "success");
 
           // Keep the model on the product page (hidden field) after a reset.
@@ -337,13 +388,15 @@
         } else {
           setFormStatus(status, t(
             `发送失败（${(json && json.message) || res.status}）。请稍后重试，或直接联系 ${formFallbackLink()}。`,
-            `Sending failed (${(json && json.message) || res.status}). Please try again, or contact us at ${formFallbackLink()}.`
+            `Sending failed (${(json && json.message) || res.status}). Please try again, or contact us at ${formFallbackLink()}.`,
+            `Отправка не удалась (${(json && json.message) || res.status}). Попробуйте ещё раз или свяжитесь с нами: ${formFallbackLink()}.`
           ), "error");
         }
       } catch (err) {
         setFormStatus(status, t(
           `网络错误，未能发送。请检查网络后重试，或直接联系 ${formFallbackLink()}。`,
-          `Network error — the message was not sent. Please check your connection and try again, or contact us at ${formFallbackLink()}.`
+          `Network error — the message was not sent. Please check your connection and try again, or contact us at ${formFallbackLink()}.`,
+          `Ошибка сети — сообщение не отправлено. Проверьте соединение и попробуйте ещё раз, или свяжитесь с нами: ${formFallbackLink()}.`
         ), "error");
       } finally {
         if (button) {
@@ -351,7 +404,7 @@
           button.removeAttribute("aria-busy");
           // Restore the label in whichever language is active now.
           if (button.dataset.zh != null) {
-            button.textContent = t(button.dataset.zh, button.dataset.en || button.dataset.zh);
+            button.textContent = t(button.dataset.zh, button.dataset.en || button.dataset.zh, button.dataset.ru);
           } else {
             button.innerHTML = original;
           }

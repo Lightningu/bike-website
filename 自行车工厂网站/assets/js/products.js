@@ -4,7 +4,8 @@
 
 (function () {
   const lang = () => window.KIDRIDER_LANG || "zh";
-  const t = (zh, en) => (lang() === "zh" ? zh : en);
+  const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
+  const w = (obj) => (typeof bikeword === "function" ? bikeword(obj) : (typeof obj === "string" ? obj : (obj && (obj[lang()] || obj.zh)) || ""));
   let filter = "all";
 
   const grid = document.getElementById("archive-grid");
@@ -46,11 +47,11 @@
       <td class="cat-code"><a href="product.html?id=${p.id}">${p.code}</a></td>
       <td class="cat-model">${p.name[lang()] || p.name.zh}</td>
       <td>${p.wheel}</td>
-      <td>${p.gearing[lang()] || p.gearing.zh}</td>
-      <td>${p.brake[lang()] || p.brake.zh}</td>
-      <td>${p.age[lang()] || p.age.zh}</td>
+      <td>${w(p.gearing)}</td>
+      <td>${w(p.brake)}</td>
+      <td>${w(p.age)}</td>
       <td>${p.carton}</td>
-      <td>${p.pcs40hq}</td>
+      <td>${w(p.pcs40hq)}</td>
       <td class="cat-cta"><a href="product.html?id=${p.id}">${t("查看", "View")}</a></td>
     </tr>`).join("");
   }

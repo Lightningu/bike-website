@@ -268,6 +268,7 @@ function modelCardHTML(p) {
   const lang = window.KIDRIDER_LANG || "zh";
   const cat = (typeof CATEGORY_BY_ID !== "undefined" && CATEGORY_BY_ID[p.category]) || null;
   const dots = p.colors.map((c) => `<span class="dot" style="background:${c.hex}"></span>`).join("");
+  const colourWord = lang === "zh" ? "色" : (lang === "ru" ? "цветов" : "colours");
   return `<a class="model-card reveal" href="product.html?id=${p.id}">
     <div class="imgwrap">${bikeArt(p, { lang })}<span class="floor"></span></div>
     <div class="model-body">
@@ -276,10 +277,20 @@ function modelCardHTML(p) {
       <span class="model-spec">${p.wheel} / ${p.gearing[lang] || p.gearing.zh} / ${p.weight}</span>
       <div class="model-colors">
         <span class="dots" aria-hidden="true">${dots}</span>
-        <span class="finishes">${p.colors.length} ${lang === "zh" ? "色" : "colours"}</span>
+        <span class="finishes">${p.colors.length} ${colourWord}</span>
       </div>
     </div>
   </a>`;
+}
+
+/* Localised value of a product field that may be a string or {zh,en,ru}. */
+function bikeword(obj) {
+  if (obj == null) return "";
+  if (typeof obj === "string") return obj;
+  const lang = window.KIDRIDER_LANG || "zh";
+  if (obj[lang] != null) return obj[lang];
+  if (lang === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
+  return obj.zh || "";
 }
 
 function escapeAttr(str) {

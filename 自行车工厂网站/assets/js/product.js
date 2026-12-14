@@ -4,7 +4,7 @@
 
 (function () {
   const lang = () => window.KIDRIDER_LANG || "zh";
-  const t = (zh, en) => (lang() === "zh" ? zh : en);
+  const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
   const params = new URLSearchParams(location.search);
   const product = PRODUCT_BY_ID[params.get("id")] || PRODUCT_BY_ID["kr-m20"];
   const cat = CATEGORY_BY_ID[product.category];
@@ -15,7 +15,10 @@
   const $ = (id) => document.getElementById(id);
   const L = (obj) => {
     if (typeof obj === "string") return obj;
-    return (obj && (obj[lang()] || obj.zh)) || "";
+    if (!obj) return "";
+    if (obj[lang()] != null) return obj[lang()];
+    if (lang() === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
+    return obj.zh || "";
   };
 
   function views() {
@@ -73,7 +76,8 @@
     ).join("");
     $("pd-color-status").textContent = t(
       `当前展示：${L(color())}。量产可选 ${product.colors.length} 色，支持按单定制。`,
-      `Showing ${L(color())}. ${product.colors.length} production colours; custom paint available.`
+      `Showing ${L(color())}. ${product.colors.length} production colours; custom paint available.`,
+      `Показан ${L(color())}. Серийных цветов: ${product.colors.length}; возможна индивидуальная окраска.`
     );
     $("pd-swatches").querySelectorAll("[data-color]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -88,7 +92,8 @@
     if ($("pd-quote-2")) $("pd-quote-2").href = quoteHref;
     $("pd-wa").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
       t(`你好小骑士，我想了解 ${product.code} ${L(product.name)} 的报价与装柜方案。`,
-        `Hello KIDRIDER, I'd like a quote and loading plan for ${product.code} ${L(product.name)}.`)
+        `Hello KIDRIDER, I'd like a quote and loading plan for ${product.code} ${L(product.name)}.`,
+        `Здравствуйте, KIDRIDER! Хочу узнать цену и схему загрузки для ${product.code} ${L(product.name)}.`)
     )}`;
     $("pd-mail").href = `mailto:${SITE.email}?subject=${encodeURIComponent(product.code + " inquiry")}`;
     $("pd-phone").href = `tel:${SITE.phoneHref}`;
@@ -112,7 +117,7 @@
     $("pd-logi-rows").innerHTML = logi.map((k) =>
       `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
     $("pd-pcs").textContent = String(L(product.pcs40hq) || product.pcs40hq)
-      .replace(/\s*台$/, "").replace(/\s*pcs$/, "").trim();
+      .replace(/\s*(台|pcs|шт\.?)$/i, "").trim();
   }
 
   function cartonSVG(p) {
@@ -170,13 +175,22 @@
   function renderMeta() {
     const zhTitle = `${product.code} ${product.name.zh} | 小骑士 KIDRIDER`;
     const enTitle = `${product.code} ${product.name.en} | KIDRIDER`;
+    const ruTitle = `${product.code} ${product.name.ru || product.name.en} | KIDRIDER`;
     document.body.dataset.titleZh = zhTitle;
     document.body.dataset.titleEn = enTitle;
+    document.body.dataset.titleRu = ruTitle;
     document.body.dataset.descZh = `${product.code} ${product.name.zh}：${product.summary.zh}`;
     document.body.dataset.descEn = `${product.code} ${product.name.en}: ${product.summary.en}`;
-    document.title = lang() === "zh" ? zhTitle : enTitle;
+    document.body.dataset.descRu = `${product.code} ${product.name.ru || product.name.en} — ${product.summary.ru || product.summary.en}`;
+    const titles = { zh: zhTitle, en: enTitle, ru: ruTitle };
+    const descs = {
+      zh: document.body.dataset.descZh,
+      en: document.body.dataset.descEn,
+      ru: document.body.dataset.descRu
+    };
+    document.title = titles[lang()] || enTitle;
     const m = document.querySelector('meta[name="description"]');
-    if (m) m.setAttribute("content", lang() === "zh" ? document.body.dataset.descZh : document.body.dataset.descEn);
+    if (m) m.setAttribute("content", descs[lang()] || descs.en);
   }
 
   function renderAll() {

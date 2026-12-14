@@ -1,6 +1,6 @@
 # 小骑士 KIDRIDER — 儿童自行车工厂官网
 
-一个纯静态、双语（中文 / English）、可直接离线打开的外贸官网，用于展示儿童自行车、平衡车与儿童变速车，并收集 OEM / ODM 询盘。
+一个纯静态、三语（中文 / English / Русский）、可直接离线打开的外贸官网，用于展示儿童自行车、平衡车与儿童变速车，并收集 OEM / ODM 询盘。
 
 - 参考风格：深色展厅式 B2B 产品目录
 - 技术栈：原生 HTML + CSS + JavaScript，无需 Node、Python 或构建步骤
@@ -25,7 +25,8 @@
 ├─ assets/
 │  ├─ css/site.css       全部样式（设计系统、组件、响应式）
 │  └─ js/
-│     ├─ data.js         公司信息、产品线、8 款车型的全部文案与参数
+│     ├─ data.js         公司信息、产品线、8 款车型的全部文案与参数（zh / en / ru）
+│     ├─ ru.js           俄文词典：按中文原文索引，集中管理全部俄文文案
 │     ├─ bike-art.js     内置 SVG 自行车插画（按车型 / 颜色生成）
 │     ├─ site.js         页头页脚注入、语言切换、表单、动效
 │     ├─ home.js         首页渲染
@@ -93,34 +94,35 @@ const SITE = {
   category: "geared",           // 对应 CATEGORIES 里的 id
   type: "mtb",                  // 插画类型：balance/kids/city/mtb/youth/folding
   featured: true,               // 是否出现在首页“主推车型”
-  badge: { zh: "旗舰", en: "Flagship" },
-  name: { zh: "20 寸 6 速儿童山地车", en: '20" 6-Speed Kids MTB' },
-  tagline: { zh: "...", en: "..." },
-  summary: { zh: "...", en: "..." },
+  badge: { zh: "旗舰", en: "Flagship", ru: "Флагман" },
+  name: { zh: "20 寸 6 速儿童山地车", en: '20" 6-Speed Kids MTB', ru: 'Детский горный велосипед 20", 6 скоростей' },
+  tagline: { zh: "...", en: "...", ru: "..." },
+  summary: { zh: "...", en: "...", ru: "..." },
   color: "#F26A21",             // 默认展示色（SVG 车架颜色）
   colors: [                     // 量产颜色，详情页可切换
-    { hex: "#F26A21", zh: "活力橙", en: "Vivid Orange" }
+    { hex: "#F26A21", zh: "活力橙", en: "Vivid Orange", ru: "Оранжевый" }
   ],
   wheel: '20″',
-  frame: { zh: "6061 铝合金", en: "6061 aluminum" },
-  age: { zh: "6–12 岁", en: "6–12 years" },
-  height: { zh: "120–145 cm", en: "120–145 cm" },
+  frame: { zh: "6061 铝合金", en: "6061 aluminum", ru: "6061 алюминий" },
+  age: { zh: "6–12 岁", en: "6–12 years", ru: "6–12 лет" },
+  height: { zh: "120–145 cm", en: "120–145 cm", ru: "120–145 см" },
   weight: "11.5 kg",
   load: "60 kg",
-  brake: { zh: "前后机械碟刹", en: "Mechanical disc" },
-  gearing: { zh: "Shimano 6 速", en: "Shimano 6-speed" },
-  fork: { zh: "80 mm 避震", en: "80 mm suspension" },
-  tire: { zh: "20 × 2.125", en: "20 × 2.125" },
+  brake: { zh: "前后机械碟刹", en: "Mechanical disc", ru: "Механические дисковые" },
+  gearing: { zh: "Shimano 6 速", en: "Shimano 6-speed", ru: "Shimano, 6 скоростей" },
+  fork: { zh: "80 mm 避震", en: "80 mm suspension", ru: "Амортизационная вилка 80 мм" },
+  tire: { zh: "20 × 2.125", en: "20 × 2.125", ru: "20 × 2.125" },
   carton: "118 × 20 × 58 cm",
   cbm: "0.137 m³",
-  pcs40hq: "420 台",
-  moq: { zh: "50 台 / 款", en: "50 pcs / model" },
-  features: [ { zh: "...", en: "..." } ],
-  options:  [ { zh: "...", en: "..." } ]
+  pcs40hq: { zh: "420 台", en: "420 pcs", ru: "420 шт." },
+  moq: { zh: "50 台 / 款", en: "50 pcs / model", ru: "50 шт. / модель" },
+  features: [ { zh: "...", en: "...", ru: "..." } ],
+  options:  [ { zh: "...", en: "...", ru: "..." } ]
 }
 ```
 
-- 双语字段统一用 `{ zh: "...", en: "..." }`；纯数字/尺寸可直接写字符串。
+- 多语字段统一用 `{ zh: "...", en: "...", ru: "..." }`；纯数字/尺寸可直接写字符串。
+- `pcs40hq` 也做成了三语对象（中文带「台」、俄文带「шт.」），详情页会自动去掉单位后单独显示数字。
 - 新增车型后，目录页、首页、相关车型会自动出现，无需改 HTML。
 - 产品线（平衡车 / 儿童车 / 儿童变速车 / 青少年山地车 / 折叠车）在 `CATEGORIES` 中维护。
 
@@ -144,14 +146,50 @@ photo: "assets/img/kr-m20.jpg",
 
 ---
 
-## 5. 双语与语言记忆
+## 5. 三语（中文 / English / Русский）与语言记忆
 
-- 页面文案通过 `data-zh` / `data-en`（以及 `data-zh-ph`、`data-zh-aria`）成对维护。
-- 页头 `EN / 中文` 按钮切换语言，选择会写入 `localStorage`（键名 `kidrider-lang`）。
+- 页面文案通过 `data-zh` / `data-en`（以及 `data-zh-ph`、`data-zh-aria`）成对维护，俄文默认走 `assets/js/ru.js` 词典。
+- 页头 `EN / 中文 / RU` 按钮切换语言，选择会写入 `localStorage`（键名 `kidrider-lang`）。
 - 为兼容部分浏览器对 `file://` 本地存储的限制，语言也会写入 `window.name`，同一标签页内跳转不会丢失。
-- 页面标题与描述由 `<body data-title-zh/en>`、`data-desc-zh/en` 控制。
+- 页面标题与描述由 `<body data-title-zh/en/ru>`、`data-desc-zh/en/ru` 控制；详情页由 `product.js` 动态生成。
 
-新增文案时记得同时写中英文，否则切换语言后该处会保持原文。
+### 俄文怎么维护
+
+所有俄文集中在一个文件：`assets/js/ru.js`，以**中文原文为键**，因此不用去改 300 多处 HTML 属性：
+
+```js
+window.RU = {
+  "获取报价": "Получить цену",
+  "为什么选小骑士": "Почему KIDRIDER",
+  ...
+};
+```
+
+切换顺序为：元素上的 `data-ru` / `data-ru-ph` / `data-ru-aria` → `ru.js` 词典（按 `data-zh` 原文查）→ 回退到英文。
+
+- 想给**某一处**单独改俄文（不影响全站同句）：在该元素上加 `data-ru="…"` 即可。
+- 改**全站同句**：改 `ru.js` 里对应的键。
+- 新增文案时：写好中英文，再在 `ru.js` 里补一条俄文；漏了也不会空白，会自动显示英文。
+- 产品名、规格、配色在 `data.js` 里，每款车型的字段都带 `ru`（例如 `name: { zh, en, ru }`），新增车型时补上即可。
+
+### 脚本里怎么取当前语言
+
+`site.js` 暴露了两个全局函数，页面脚本（`home.js`、`products.js`、`product.js`、`contact.js`）都用它们取文案：
+
+```js
+// 三段式：内联俄文 → ru.js 词典 → 英文
+t("全部车型", "All models", "Все модели");
+
+// 三语对象（data.js 里的字段）：obj[lang] → ru.js 词典 → obj.zh
+L({ zh: "6061 铝合金", en: "6061 aluminum", ru: "6061 алюминий" });
+
+// 可能是三语对象、也可能只是字符串
+bikeword(product.pcs40hq);   // bike-art.js，用于 pcs40hq 这类混合字段
+```
+
+新增页面脚本时请用 `t()` / `L()`，不要直接读 `data-en` 属性，否则俄文会漏。
+
+> 俄文单词较长，`site.css` 已为 `html[lang="ru"]` 开启自动断词（`hyphens`），并单独收紧了导航间距；改动导航文案后请顺便在 1024–1440px 宽度下看一眼是否换行。
 
 ---
 
@@ -167,7 +205,7 @@ photo: "assets/img/kr-m20.jpg",
 
 提交逻辑在 `assets/js/site.js` 的「inquiry forms (Web3Forms)」段落；`access_key` 同时以隐藏字段写在 `index.html`、`contact.html`、`product.html` 的每个表单里。
 
-页面会显示「发送中…」状态，成功 / 失败 / 网络错误均有中英文提示，失败时给出邮箱与 WhatsApp 备用联系方式。产品页提交成功后会保留当前车型。
+页面会显示「发送中…」状态，成功 / 失败 / 网络错误均有中、英、俄三语提示，失败时给出邮箱与 WhatsApp 备用联系方式。产品页提交成功后会保留当前车型。
 
 更换收件邮箱或改用其他表单服务时：
 
