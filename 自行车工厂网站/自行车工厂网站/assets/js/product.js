@@ -1,0 +1,207 @@
+/* ==========================================================================
+   KIDRIDER — product detail page (/?id=kr-m20 or product.html?id=kr-m20)
+   ========================================================================== */
+
+(function () {
+  const lang = () => window.KIDRIDER_LANG || "zh";
+  const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
+  const params = new URLSearchParams(location.search);
+  const product = PRODUCT_BY_ID[params.get("id")] || PRODUCT_BY_ID["kr-m20"];
+  const cat = CATEGORY_BY_ID[product.category];
+
+  let colorIndex = 0;
+  let viewIndex = 0;
+
+  const $ = (id) => document.getElementById(id);
+  const L = (obj) => {
+    if (typeof obj === "string") return obj;
+    if (!obj) return "";
+    if (obj[lang()] != null) return obj[lang()];
+    if (lang() === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
+    return obj.zh || "";
+  };
+
+  function views() {
+    return [
+      { label: t("侧面", "Side"), tf: "none" },
+      { label: t("传动", "Drivetrain"), tf: "translate(-12%, 10%) scale(1.9)" },
+      { label: t("车头", "Front end"), tf: "translate(16%, 4%) scale(1.7)" }
+    ];
+  }
+
+  function color() {
+    return product.colors[colorIndex] || product.colors[0];
+  }
+
+  function renderGallery() {
+    const view = views()[viewIndex] || views()[0];
+    const art = () => bikeArt(product, { lang: lang(), color: color().hex });
+
+    $("pd-stage").innerHTML = `<div class="stage-art" style="transform:${view.tf}">${art()}</div>`;
+    $("pd-cap").textContent = t("棚拍样车 · ", "Studio sample · ") + view.label;
+    $("pd-meta").textContent = `${product.wheel} / ${L(product.gearing).toUpperCase()} / ${L(product.brake).toUpperCase()}`;
+
+    const thumbs = $("pd-thumbs");
+    thumbs.innerHTML = views().map((v, i) => `<button class="thumb${i === viewIndex ? " active" : ""}" type="button" data-view="${i}" aria-pressed="${i === viewIndex}">
+      <div class="thumb-art" style="transform:${v.tf}">${art()}</div>
+      <span>${v.label}</span>
+    </button>`).join("");
+    thumbs.querySelectorAll("[data-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        viewIndex = Number(b.dataset.view);
+        renderGallery();
+      });
+    });
+  }
+
+  function renderInfo() {
+    $("crumb-name").textContent = `${product.code} · ${L(product.name)}`;
+    $("pd-code").textContent = product.code;
+    $("pd-cat").textContent = cat ? L(cat) : "";
+    $("pd-badge").textContent = L(product.badge);
+    $("pd-badge").hidden = !product.badge;
+    $("pd-name").textContent = L(product.name);
+    $("pd-tagline").textContent = L(product.tagline);
+    $("pd-summary").textContent = L(product.summary);
+
+    $("pd-stats").innerHTML = `
+      <div><b>${product.wheel}</b><span>${t("轮径", "Wheel")}</span></div>
+      <div><b>${L(product.gearing)}</b><span>${t("变速", "Drivetrain")}</span></div>
+      <div><b>${product.weight}</b><span>${t("整车重量", "Weight")}</span></div>`;
+
+    $("pd-swatches").innerHTML = product.colors.map((c, i) =>
+      `<button class="sw${i === colorIndex ? " active" : ""}" type="button" data-color="${i}" aria-pressed="${i === colorIndex}">
+        <span class="dot" style="background:${c.hex}"></span><span>${L(c)}</span>
+      </button>`
+    ).join("");
+    $("pd-color-status").textContent = t(
+      `当前展示：${L(color())}。量产可选 ${product.colors.length} 色，支持按单定制。`,
+      `Showing ${L(color())}. ${product.colors.length} production colours; custom paint available.`,
+      `Показан ${L(color())}. Серийных цветов: ${product.colors.length}; возможна индивидуальная окраска.`
+    );
+    $("pd-swatches").querySelectorAll("[data-color]").forEach((b) => {
+      b.addEventListener("click", () => {
+        colorIndex = Number(b.dataset.color);
+        renderGallery();
+        renderInfo();
+      });
+    });
+
+    const quoteHref = `contact.html?model=${encodeURIComponent(product.code)}`;
+    $("pd-quote").href = quoteHref;
+    if ($("pd-quote-2")) $("pd-quote-2").href = quoteHref;
+    $("pd-wa").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+      t(`你好小骑士，我想了解 ${product.code} ${L(product.name)} 的报价与装柜方案。`,
+        `Hello KIDRIDER, I'd like a quote and loading plan for ${product.code} ${L(product.name)}.`,
+        `Здравствуйте, KIDRIDER! Хочу узнать цену и схему загрузки для ${product.code} ${L(product.name)}.`)
+    )}`;
+    $("pd-mail").href = `mailto:${SITE.email}?subject=${encodeURIComponent(product.code + " inquiry")}`;
+    $("pd-phone").href = `tel:${SITE.phoneHref}`;
+    $("pd-phone").lastChild.textContent = " " + SITE.phone;
+
+    $("pd-model-field").value = product.code;
+    $("pd-model-chip").textContent = `${product.code} · ${L(product.name)}`;
+  }
+
+  function renderSpecs() {
+    const rows = (keys) => keys.map((k) => `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
+    $("spec-grid").innerHTML = `
+      <div class="spec-group"><h4>${t("尺寸与车架", "Size & frame")}</h4><dl class="spec-rows">${rows(["wheel", "frame", "age", "height", "weight", "load"])}</dl></div>
+      <div class="spec-group"><h4>${t("配置", "Equipment")}</h4><dl class="spec-rows">${rows(["brake", "gearing", "fork", "tire"])}</dl></div>`;
+
+    $("pd-features").innerHTML = product.features.map((f) =>
+      `<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${L(f)}</li>`).join("");
+    $("pd-options").innerHTML = product.options.map((o) => `<span class="chip">${L(o)}</span>`).join("");
+
+    const logi = ["carton", "cbm", "pcs40hq", "moq"];
+    $("pd-logi-rows").innerHTML = logi.map((k) =>
+      `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
+    $("pd-pcs").textContent = String(L(product.pcs40hq) || product.pcs40hq)
+      .replace(/\s*(台|pcs|шт\.?)$/i, "").trim();
+  }
+
+  function cartonSVG(p) {
+    const parts = String(p.carton).replace(/cm/i, "").split("×").map((s) => s.trim());
+    const [l, w, h] = parts;
+    return `<svg viewBox="0 0 560 360" role="img" aria-label="Export carton ${p.carton}">
+      <defs>
+        <linearGradient id="carton-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#222a39"/><stop offset="1" stop-color="#161c27"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#5d6574" stroke-width="2" fill="none">
+        <polygon points="130,96 330,96 424,148 224,148" fill="url(#carton-top)"/>
+        <polygon points="130,96 224,148 224,296 130,244" fill="#141a24"/>
+        <polygon points="224,148 424,148 424,296 224,296" fill="#0f141d"/>
+        <path d="M 130 96 L 224 148 L 424 148" />
+        <path d="M 130 244 L 224 296 L 424 296" />
+        <path d="M 224 148 L 224 296" />
+        <path d="M 130 96 L 130 244" stroke-dasharray="5 6"/>
+        <path d="M 424 148 L 424 296" stroke-dasharray="5 6"/>
+      </g>
+      <path d="M 224 148 L 224 296" stroke="#ffb020" stroke-width="4" opacity="0.55"/>
+      <path d="M 130 96 L 224 148" stroke="#ffb020" stroke-width="2.5" opacity="0.45"/>
+      <g fill="#8b8375" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1">
+        <text x="252" y="226" fill="#f2f1ea" font-size="14">KIDRIDER</text>
+        <text x="252" y="248">${p.code}</text>
+        <text x="252" y="270">1 PCS / CTN</text>
+      </g>
+      <g stroke="#ffb020" stroke-width="1.5" fill="none" opacity="0.8">
+        <path d="M 130 330 L 424 330"/>
+        <path d="M 130 324 L 130 336 M 424 324 L 424 336"/>
+        <path d="M 96 96 L 96 296"/>
+        <path d="M 90 96 L 102 96 M 90 296 L 102 296"/>
+        <path d="M 330 96 L 381 121" stroke-dasharray="4 4"/>
+      </g>
+      <g fill="#ffb020" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">
+        <text x="250" y="350" text-anchor="middle">${l || ""} cm</text>
+        <text x="80" y="200" text-anchor="middle" transform="rotate(-90 80 200)">${h || ""} cm</text>
+        <text x="374" y="103">${w || ""} cm</text>
+      </g>
+    </svg>`;
+  }
+
+  function renderLogistics() {
+    $("carton-drawing").innerHTML = cartonSVG(product);
+  }
+
+  function renderRelated() {
+    const same = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id);
+    const others = PRODUCTS.filter((p) => p.id !== product.id && p.featured && !same.includes(p));
+    const list = [...same, ...others].slice(0, 3);
+    $("related-grid").innerHTML = list.map(modelCardHTML).join("");
+  }
+
+  function renderMeta() {
+    const zhTitle = `${product.code} ${product.name.zh} | 小骑士 KIDRIDER`;
+    const enTitle = `${product.code} ${product.name.en} | KIDRIDER`;
+    const ruTitle = `${product.code} ${product.name.ru || product.name.en} | KIDRIDER`;
+    document.body.dataset.titleZh = zhTitle;
+    document.body.dataset.titleEn = enTitle;
+    document.body.dataset.titleRu = ruTitle;
+    document.body.dataset.descZh = `${product.code} ${product.name.zh}：${product.summary.zh}`;
+    document.body.dataset.descEn = `${product.code} ${product.name.en}: ${product.summary.en}`;
+    document.body.dataset.descRu = `${product.code} ${product.name.ru || product.name.en} — ${product.summary.ru || product.summary.en}`;
+    const titles = { zh: zhTitle, en: enTitle, ru: ruTitle };
+    const descs = {
+      zh: document.body.dataset.descZh,
+      en: document.body.dataset.descEn,
+      ru: document.body.dataset.descRu
+    };
+    document.title = titles[lang()] || enTitle;
+    const m = document.querySelector('meta[name="description"]');
+    if (m) m.setAttribute("content", descs[lang()] || descs.en);
+  }
+
+  function renderAll() {
+    renderMeta();
+    renderGallery();
+    renderInfo();
+    renderSpecs();
+    renderLogistics();
+    renderRelated();
+  }
+
+  renderAll();
+  document.addEventListener("kidrider:lang", renderAll);
+})();
