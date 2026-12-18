@@ -1,12 +1,12 @@
 /* ==========================================================================
-   KIDRIDER — shared site behaviour
+   BANGZAI — shared site behaviour
    • injects the header / footer / icon sprite
    • trilingual switch (中文 / EN / RU) with localStorage memory
    • mobile menu, scroll reveals, inquiry form, photo fallbacks
    ========================================================================== */
 
 (function () {
-  const STORE_KEY = "kidrider-lang";
+  const STORE_KEY = "bangzai-lang";
   const page = document.body.dataset.page || "";
 
   function readStoredLang() {
@@ -15,7 +15,7 @@
       if (saved === "zh" || saved === "en" || saved === "ru") return saved;
     } catch (e) { /* storage may be blocked */ }
     // window.name survives same-tab navigation even when file:// origins are isolated
-    const m = /(?:^|;)kidrider-lang=(zh|en|ru)(?:;|$)/.exec(window.name || "");
+    const m = /(?:^|;)bangzai-lang=(zh|en|ru)(?:;|$)/.exec(window.name || "");
     return m ? m[1] : null;
   }
 
@@ -24,7 +24,7 @@
     const nav = (navigator.language || "zh").toLowerCase();
     lang = nav.startsWith("zh") ? "zh" : (nav.startsWith("ru") ? "ru" : "en");
   }
-  window.KIDRIDER_LANG = lang;
+  window.BANGZAI_LANG = lang;
 
   /* ---------------- icons ---------------- */
   const SPRITE = `
@@ -53,7 +53,7 @@
   /* ---------------- header ---------------- */
   const NAV = [
     ["products.html", "products", "产品", "Products", "Продукция"],
-    ["why-us.html", "why", "为什么选小骑士", "Why KIDRIDER", "Почему KIDRIDER"],
+    ["why-us.html", "why", "为什么选棒仔", "Why BANGZAI", "Почему BANGZAI"],
     ["about.html", "about", "关于我们", "About", "О нас"],
     ["process.html", "process", "下单流程", "How to order", "Как заказать"],
     ["contact.html", "contact", "联系我们", "Contact", "Контакты"]
@@ -74,11 +74,11 @@
   const header = `
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="KIDRIDER 小骑士童车"
-         data-zh-aria="KIDRIDER 小骑士童车" data-en-aria="KIDRIDER children's bikes" data-ru-aria="KIDRIDER — детские велосипеды">
+      <a class="brand" href="index.html" aria-label="BANGZAI 棒仔童车"
+         data-zh-aria="BANGZAI 棒仔童车" data-en-aria="BANGZAI children's bikes" data-ru-aria="BANGZAI — детские велосипеды">
         <svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>
-        <span class="brand-word">KIDRIDER</span>
-        <span class="brand-cn" data-zh="小骑士" data-en="KIDS BIKES" data-ru="ДЕТСКИЕ ВЕЛОСИПЕДЫ">小骑士</span>
+        <span class="brand-word">BANGZAI</span>
+        <span class="brand-cn" data-zh="棒仔" data-en="KIDS BIKES" data-ru="ДЕТСКИЕ ВЕЛОСИПЕДЫ">棒仔</span>
       </a>
       <nav class="nav-links" aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main navigation" data-ru-aria="Основная навигация">${linksHtml}</nav>
       <div class="lang" aria-label="Language" data-zh-aria="语言" data-en-aria="Language" data-ru-aria="Язык">${langSwitch}
@@ -106,7 +106,7 @@
 
   /* ---------------- footer ---------------- */
   const footerLinks = [
-    ["about.html", "关于小骑士", "About KIDRIDER", "О KIDRIDER"],
+    ["about.html", "关于棒仔", "About BANGZAI", "О BANGZAI"],
     ["why-us.html", "为什么选我们", "Why choose us", "Почему мы"],
     ["process.html", "下单流程", "How to order", "Как заказать"],
     ["products.html#catalogue", "产品目录", "Catalogue", "Каталог"],
@@ -121,11 +121,11 @@
         <div class="foot-brand">
           <a class="brand" href="index.html">
             <svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>
-            <span class="brand-word">KIDRIDER</span>
+            <span class="brand-word">BANGZAI</span>
           </a>
-          <p class="plate-cap" data-zh="12–26 英寸儿童自行车、平衡车与儿童变速车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。"
-             data-en="Children's bikes, balance bikes and kids' geared bikes from 12 to 26 inches. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs."
-             data-ru="Детские велосипеды, беговелы и модели с передачами 12–26 дюймов. Напрямую с фабрики в Пинсяне, Хэбэй; OEM / ODM и сборные контейнеры.">12–26 英寸儿童自行车、平衡车与儿童变速车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
+          <p class="plate-cap" data-zh="12–26 英寸儿童自行车、平衡车与儿童山地车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。"
+             data-en="Children's bikes, balance bikes and kids' mountain bikes from 12 to 26 inches. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs."
+             data-ru="Детские велосипеды, беговелы и детские горные велосипеды 12–26 дюймов. Напрямую с фабрики в Пинсяне, Хэбэй; OEM / ODM и сборные контейнеры.">12–26 英寸儿童自行车、平衡车与儿童山地车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
         </div>
         <div class="foot-cols">
           <div class="foot-col">
@@ -185,9 +185,9 @@
 
   function setLang(next, silent) {
     lang = LANGS.indexOf(next) !== -1 ? next : "zh";
-    window.KIDRIDER_LANG = lang;
+    window.BANGZAI_LANG = lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* ignore */ }
-    window.name = "kidrider-lang=" + lang;
+    window.name = "bangzai-lang=" + lang;
     document.documentElement.lang = HTML_LANG[lang];
 
     document.querySelectorAll("[data-zh]").forEach((el) => {
@@ -219,11 +219,11 @@
       let m = document.querySelector('meta[name="description"]');
       if (m) m.setAttribute("content", desc);
     }
-    if (!silent) document.dispatchEvent(new CustomEvent("kidrider:lang", { detail: { lang } }));
+    if (!silent) document.dispatchEvent(new CustomEvent("bangzai:lang", { detail: { lang } }));
   }
   window.setLang = setLang;
   window.t = (zh, en, ru) => {
-    const l = window.KIDRIDER_LANG;
+    const l = window.BANGZAI_LANG;
     if (l === "zh") return zh;
     if (l === "ru") {
       if (ru != null) return ru;
@@ -234,7 +234,7 @@
   };
   window.L = (obj) => {
     if (typeof obj === "string" || obj == null) return obj == null ? "" : obj;
-    const l = window.KIDRIDER_LANG;
+    const l = window.BANGZAI_LANG;
     if (obj[l] != null) return obj[l];
     if (l === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
     return obj.zh || "";
@@ -268,7 +268,9 @@
     const product = (window.PRODUCT_BY_ID || {})[img.dataset.bikeId];
     if (!product) return;
     const holder = img.parentNode;
-    holder.innerHTML = bikeArt(Object.assign({}, product, { photo: "" }), { lang: window.KIDRIDER_LANG });
+    const frame = img.closest(".imgwrap, .stage-main, .thumb");
+    if (frame) frame.classList.remove("has-photo");
+    holder.innerHTML = bikeArt(Object.assign({}, product, { photo: "" }), { lang: window.BANGZAI_LANG });
   }, true);
 
   // images without bike id (hero decorations) fall back to a bike silhouette
@@ -348,12 +350,12 @@
       if (subject) {
         const country = (get("country") || {}).value || "";
         const model = (get("model") || {}).value || "";
-        subject.value = `[KIDRIDER] ${country || "Website"} inquiry — ${model || "catalogue"}`;
+        subject.value = `[BANGZAI] ${country || "Website"} inquiry — ${model || "catalogue"}`;
       }
 
       const data = new FormData(form);
       if (!data.get("access_key")) data.append("access_key", FORM_ACCESS_KEY);
-      if (!data.get("from_name")) data.append("from_name", "KIDRIDER Website");
+      if (!data.get("from_name")) data.append("from_name", "BANGZAI Website");
       data.set("replyto", email.value.trim());
       data.append("source", (location.pathname.split("/").pop() || "index.html") + (location.search || ""));
 

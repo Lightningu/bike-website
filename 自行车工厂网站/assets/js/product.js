@@ -1,12 +1,12 @@
 /* ==========================================================================
-   KIDRIDER — product detail page (/?id=kr-m20 or product.html?id=kr-m20)
+   BANGZAI — product detail page (product.html?id=kr-mt2)
    ========================================================================== */
 
 (function () {
-  const lang = () => window.KIDRIDER_LANG || "zh";
+  const lang = () => window.BANGZAI_LANG || "zh";
   const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
   const params = new URLSearchParams(location.search);
-  const product = PRODUCT_BY_ID[params.get("id")] || PRODUCT_BY_ID["kr-m20"];
+  const product = PRODUCT_BY_ID[params.get("id")] || PRODUCT_BY_ID["kr-mt2"] || PRODUCTS[0];
   const cat = CATEGORY_BY_ID[product.category];
 
   let colorIndex = 0;
@@ -21,7 +21,35 @@
     return obj.zh || "";
   };
 
+  function hasPhoto() {
+    return !!(typeof bikePhoto === "function" ? bikePhoto(product, { color: color().hex }) : product.photo);
+  }
+
+  /* The stage follows each photo's own proportions (clamped to a comfortable
+     range) so square, 4:3, wide and portrait photos are all framed well. */
+  function fitPhotoStage() {
+    const stage = $("pd-stage");
+    const img = stage ? stage.querySelector("img") : null;
+    if (!img) return;
+    const apply = () => {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      stage.style.aspectRatio = Math.max(0.95, Math.min(1.5, ratio)).toFixed(3);
+    };
+    if (img.complete && img.naturalWidth) apply();
+    else img.addEventListener("load", apply);
+  }
+
   function views() {
+    // Real photos are a single side view, so the detail views zoom into the
+    // matching region of the photo instead of the SVG's illustration crops.
+    if (hasPhoto()) {
+      return [
+        { label: t("侧面", "Side"), tf: "none" },
+        { label: t("传动", "Drivetrain"), tf: "translate(8%, -42%) scale(2)" },
+        { label: t("车头", "Front end"), tf: "translate(-37%, 20%) scale(1.7)" }
+      ];
+    }
     return [
       { label: t("侧面", "Side"), tf: "none" },
       { label: t("传动", "Drivetrain"), tf: "translate(-12%, 10%) scale(1.9)" },
@@ -36,13 +64,21 @@
   function renderGallery() {
     const view = views()[viewIndex] || views()[0];
     const art = () => bikeArt(product, { lang: lang(), color: color().hex });
+    const photo = hasPhoto();
+    const bg = photo ? bikePhotoBg(product, { color: color().hex }) : "";
 
-    $("pd-stage").innerHTML = `<div class="stage-art" style="transform:${view.tf}">${art()}</div>`;
+    const stage = $("pd-stage");
+    stage.classList.toggle("has-photo", photo);
+    if (photo) stage.style.setProperty("--photo-bg", bg);
+    else stage.style.removeProperty("--photo-bg");
+    stage.style.aspectRatio = "";
+    stage.innerHTML = `<div class="stage-art" style="transform:${view.tf}">${art()}</div>`;
+    if (photo) fitPhotoStage();
     $("pd-cap").textContent = t("棚拍样车 · ", "Studio sample · ") + view.label;
     $("pd-meta").textContent = `${product.wheel} / ${L(product.gearing).toUpperCase()} / ${L(product.brake).toUpperCase()}`;
 
     const thumbs = $("pd-thumbs");
-    thumbs.innerHTML = views().map((v, i) => `<button class="thumb${i === viewIndex ? " active" : ""}" type="button" data-view="${i}" aria-pressed="${i === viewIndex}">
+    thumbs.innerHTML = views().map((v, i) => `<button class="thumb${i === viewIndex ? " active" : ""}${photo ? " has-photo" : ""}" type="button" data-view="${i}" aria-pressed="${i === viewIndex}"${photo ? ` style="--photo-bg:${escapeAttr(bg)}"` : ""}>
       <div class="thumb-art" style="transform:${v.tf}">${art()}</div>
       <span>${v.label}</span>
     </button>`).join("");
@@ -91,9 +127,9 @@
     $("pd-quote").href = quoteHref;
     if ($("pd-quote-2")) $("pd-quote-2").href = quoteHref;
     $("pd-wa").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-      t(`你好小骑士，我想了解 ${product.code} ${L(product.name)} 的报价与装柜方案。`,
-        `Hello KIDRIDER, I'd like a quote and loading plan for ${product.code} ${L(product.name)}.`,
-        `Здравствуйте, KIDRIDER! Хочу узнать цену и схему загрузки для ${product.code} ${L(product.name)}.`)
+      t(`你好棒仔，我想了解 ${product.code} ${L(product.name)} 的报价与装柜方案。`,
+        `Hello BANGZAI, I'd like a quote and loading plan for ${product.code} ${L(product.name)}.`,
+        `Здравствуйте, BANGZAI! Хочу узнать цену и схему загрузки для ${product.code} ${L(product.name)}.`)
     )}`;
     $("pd-mail").href = `mailto:${SITE.email}?subject=${encodeURIComponent(product.code + " inquiry")}`;
     $("pd-phone").href = `tel:${SITE.phoneHref}`;
@@ -142,7 +178,7 @@
       <path d="M 224 148 L 224 296" stroke="#ffb020" stroke-width="4" opacity="0.55"/>
       <path d="M 130 96 L 224 148" stroke="#ffb020" stroke-width="2.5" opacity="0.45"/>
       <g fill="#8b8375" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1">
-        <text x="252" y="226" fill="#f2f1ea" font-size="14">KIDRIDER</text>
+        <text x="252" y="226" fill="#f2f1ea" font-size="14">BANGZAI</text>
         <text x="252" y="248">${p.code}</text>
         <text x="252" y="270">1 PCS / CTN</text>
       </g>
@@ -173,9 +209,9 @@
   }
 
   function renderMeta() {
-    const zhTitle = `${product.code} ${product.name.zh} | 小骑士 KIDRIDER`;
-    const enTitle = `${product.code} ${product.name.en} | KIDRIDER`;
-    const ruTitle = `${product.code} ${product.name.ru || product.name.en} | KIDRIDER`;
+    const zhTitle = `${product.code} ${product.name.zh} | 棒仔 BANGZAI`;
+    const enTitle = `${product.code} ${product.name.en} | BANGZAI`;
+    const ruTitle = `${product.code} ${product.name.ru || product.name.en} | BANGZAI`;
     document.body.dataset.titleZh = zhTitle;
     document.body.dataset.titleEn = enTitle;
     document.body.dataset.titleRu = ruTitle;
@@ -203,5 +239,5 @@
   }
 
   renderAll();
-  document.addEventListener("kidrider:lang", renderAll);
+  document.addEventListener("bangzai:lang", renderAll);
 })();

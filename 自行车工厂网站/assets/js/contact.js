@@ -1,9 +1,9 @@
 /* ==========================================================================
-   KIDRIDER — contact page
+   BANGZAI — contact page
    ========================================================================== */
 
 (function () {
-  const lang = () => window.KIDRIDER_LANG || "zh";
+  const lang = () => window.BANGZAI_LANG || "zh";
   const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
   const sel = document.getElementById("c-model");
   if (!sel) return;
@@ -26,7 +26,7 @@
   }
 
   render();
-  document.addEventListener("kidrider:lang", render);
+  document.addEventListener("bangzai:lang", render);
 
   function inquiryNote() {
     return t(
@@ -42,7 +42,7 @@
     if (note) {
       note.classList.add("show");
       note.textContent = inquiryNote();
-      document.addEventListener("kidrider:lang", () => {
+      document.addEventListener("bangzai:lang", () => {
         note.textContent = inquiryNote();
       });
     }

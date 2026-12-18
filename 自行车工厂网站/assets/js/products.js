@@ -1,9 +1,9 @@
 /* ==========================================================================
-   KIDRIDER — product catalogue page
+   BANGZAI — product catalogue page
    ========================================================================== */
 
 (function () {
-  const lang = () => window.KIDRIDER_LANG || "zh";
+  const lang = () => window.BANGZAI_LANG || "zh";
   const t = (zh, en, ru) => (window.t ? window.t(zh, en, ru) : (lang() === "zh" ? zh : en));
   const w = (obj) => (typeof bikeword === "function" ? bikeword(obj) : (typeof obj === "string" ? obj : (obj && (obj[lang()] || obj.zh)) || ""));
   let filter = "all";
@@ -91,5 +91,5 @@
     applyHash();
     render();
   });
-  document.addEventListener("kidrider:lang", render);
+  document.addEventListener("bangzai:lang", render);
 })();

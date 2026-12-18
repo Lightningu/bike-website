@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KIDRIDER 小骑士童车 — site styles
+   BANGZAI 棒仔童车 — site styles
    Dark showroom aesthetic adapted for a children's bicycle factory.
    Edit the tokens below to re-skin the whole site.
    ========================================================================== */
@@ -377,6 +377,15 @@ html[lang="ru"] .nav .btn { padding: 11px 16px; white-space: nowrap; }
   z-index: 2;
 }
 
+/* ---------- real product photos (studio / room backdrops) ---------- */
+/* Photos are shown complete (object-fit: contain) instead of being cropped by
+   the dark card. --photo-bg matches each photo's backdrop (white studio sweep,
+   dark studio or room gradient) so the unused tile area blends in. */
+.imgwrap.has-photo { background: var(--photo-bg, #ffffff); }
+.imgwrap.has-photo::after,
+.imgwrap.has-photo .floor { display: none; }
+.imgwrap.has-photo img { object-fit: contain; padding: 8px 10px; background: transparent; }
+
 /* ---------- categories (lines) ---------- */
 .lines { background: var(--bg); border-bottom: 1px solid var(--line); }
 .lines-head {
@@ -396,7 +405,9 @@ html[lang="ru"] .nav .btn { padding: 11px 16px; white-space: nowrap; }
   padding-bottom: 10px;
 }
 .lines-count b { color: var(--accent); font-weight: 600; }
-.lines-grid { display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: 14px; }
+.lines-grid { display: flex; gap: 14px; }
+.line-card { flex: 1 1 0; min-width: 0; }
+.line-card.is-lead { flex: 1.55 1 0; }
 .line-card {
   display: flex;
   flex-direction: column;
@@ -434,8 +445,8 @@ html[lang="ru"] .nav .btn { padding: 11px 16px; white-space: nowrap; }
 .line-card:hover .count .icon { transform: translateX(4px); }
 @media (max-width: 1020px) {
   .lines-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x mandatory; }
-  .line-card { flex: 0 0 260px; scroll-snap-align: start; }
-  .line-card .imgwrap { height: 180px; }
+  .line-card, .line-card.is-lead { flex: 0 0 clamp(200px, 29vw, 300px); scroll-snap-align: start; }
+  .line-card .imgwrap, .line-card.is-lead .imgwrap { height: 180px; }
 }
 
 /* ---------- featured model cards ---------- */
@@ -449,7 +460,8 @@ html[lang="ru"] .nav .btn { padding: 11px 16px; white-space: nowrap; }
   margin-bottom: clamp(36px, 4.5vw, 56px);
 }
 .hot-note { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding-bottom: 10px; }
-.hot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* Four featured models: one row of four on desktop, a 2×2 board below. */
+.hot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
 .model-card {
   display: flex;
@@ -473,7 +485,7 @@ html[lang="ru"] .nav .btn { padding: 11px 16px; white-space: nowrap; }
 .dots { display: flex; gap: 7px; }
 .dot { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(242, 241, 234, 0.3); flex: none; }
 .finishes { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
-@media (max-width: 1080px) { .hot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1180px) { .hot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .hot-grid { grid-template-columns: 1fr; } }
 
 /* ---------- focus / flagship ---------- */
@@ -825,6 +837,13 @@ html[lang="ru"] .key-stats b { font-size: clamp(19px, 1.7vw, 25px); letter-spaci
 .sw.active { border-color: var(--accent); color: var(--fg); }
 .sw .dot { width: 13px; height: 13px; }
 .sw-status { margin-top: 12px; font-size: 12.5px; color: var(--faint); min-height: 1.6em; }
+/* Product photos: the stage takes the photo's own proportions (set from the
+   image's natural size in product.js, clamped) and matches its backdrop, so
+   square, wide and portrait photos are all framed cleanly on every screen. */
+.stage-main.has-photo { height: auto; aspect-ratio: 1706 / 1280; background: var(--photo-bg, #ffffff); }
+.stage-main.has-photo img { object-fit: contain; background: transparent; padding: 6px; }
+.thumb.has-photo { background: var(--photo-bg, #ffffff); }
+.thumb.has-photo img { object-fit: contain; background: transparent; padding: 4px; }
 @media (max-width: 1000px) { .gallery-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) {
   .key-stats { grid-template-columns: 1fr; }
@@ -1049,10 +1068,18 @@ html[lang="ru"] .key-stats b { font-size: clamp(19px, 1.7vw, 25px); letter-spaci
   pointer-events: none;
 }
 .hero-bike { position: absolute; }
-.hero-bike--main { width: 76%; right: 0; bottom: 4%; }
-.hero-bike--mid { width: 44%; right: 52%; bottom: 30%; opacity: 0.4; }
+.hero-bike--main { width: 62%; right: 2%; bottom: 2%; }
 .hero-bike--back { width: 33%; right: 70%; bottom: 50%; opacity: 0.18; }
 .hero-bike svg { filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55)); }
+/* Real-photo hero showcase: framed like a showroom plate on the dark stage. */
+.hero-bike img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  border: 1px solid rgba(237, 235, 226, 0.09);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
+}
 .hero-tag { position: absolute; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .hero-tag b { color: var(--fg); font-weight: 400; font-size: 13px; letter-spacing: 0.06em; }
 .hero-tag span { color: var(--faint); }
@@ -1061,13 +1088,14 @@ html[lang="ru"] .key-stats b { font-size: clamp(19px, 1.7vw, 25px); letter-spaci
 .hero-tag--b { top: 46%; left: 2%; }
 .hero-tag--c { bottom: 16%; left: 14%; }
 @media (max-width: 900px) {
-  .hero-stage { width: 90%; right: -12%; height: 66%; bottom: 0; opacity: 0.35; }
+  .hero-stage { width: 90%; right: -12%; height: 70%; bottom: 0; opacity: 0.35; }
   .hero-tag { display: none; }
-  .hero-bike--mid, .hero-bike--back { display: none; }
-  .hero-bike--main { width: 82%; right: 6%; bottom: 2%; }
+  .hero-bike--back { display: none; }
+  .hero-bike--main { width: 52%; right: 12%; bottom: 0; }
 }
 @media (max-width: 640px) {
-  .hero-stage { width: 118%; right: -26%; height: 58%; opacity: 0.26; }
+  .hero-stage { width: 118%; right: -26%; height: 62%; opacity: 0.26; }
+  .hero-bike--main { width: 58%; right: 26%; bottom: 0; }
 }
 
 /* ---------- workshop band ---------- */

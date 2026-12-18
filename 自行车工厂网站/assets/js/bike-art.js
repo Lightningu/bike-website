@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KIDRIDER — vector bicycle illustrations
+   BANGZAI — vector bicycle illustrations
    --------------------------------------------------------------------------
    Draws a clean side-view bicycle as inline SVG. Colours and frame style come
    from the product data, so every card and the product page stay consistent
@@ -45,10 +45,23 @@ function bikeDisc(cx, cy) {
           <circle cx="${cx}" cy="${cy}" r="27" fill="none" stroke="#5c6474" stroke-width="1" stroke-dasharray="4 6"/>`;
 }
 
+/* Photo for a product — a colour-specific photo when one is set on the
+   swatch matching opts.color, otherwise the product-level photo. */
+function bikePhoto(product, opts = {}) {
+  if (!product) return "";
+  const hex = opts.color ? String(opts.color).toUpperCase() : "";
+  if (hex && Array.isArray(product.colors)) {
+    const match = product.colors.find((c) => c.photo && String(c.hex).toUpperCase() === hex);
+    if (match) return match.photo;
+  }
+  return product.photo || "";
+}
+
 function bikeArt(product, opts = {}) {
   if (!product) return "";
-  if (product.photo) {
-    return `<img src="${product.photo}" alt="${escapeAttr(product.name[opts.lang || "zh"] || product.code)}" data-bike-id="${product.id}" loading="lazy">`;
+  const photo = bikePhoto(product, opts);
+  if (photo) {
+    return `<img src="${photo}" alt="${escapeAttr(product.name[opts.lang || "zh"] || product.code)}" data-bike-id="${product.id}" loading="lazy">`;
   }
   const type = opts.type || product.type || "kids";
   const color = opts.color || product.color || "#F26A21";
@@ -56,7 +69,7 @@ function bikeArt(product, opts = {}) {
   const uid = "bk" + (++__bikeUid);
   const light = ["#EFE7D7", "#F2C230", "#F4A6C0", "#9FD8C4", "#8FD3B6"].includes(color.toUpperCase()) ||
     ["#efe7d7", "#f2c230", "#f4a6c0", "#9fd8c4", "#8fd3b6"].includes(color.toLowerCase());
-  const label = (product.name && product.name[lang]) || product.code || "KIDRIDER bicycle";
+  const label = (product.name && product.name[lang]) || product.code || "BANGZAI bicycle";
   const frameGrad = `${uid}-frame`;
   const lighter = bikeShade(color, 9);
   const darker = bikeShade(color, -10);
@@ -265,12 +278,18 @@ function bikeArt(product, opts = {}) {
 
 /* Shared model card used on the home and catalogue pages. */
 function modelCardHTML(p) {
-  const lang = window.KIDRIDER_LANG || "zh";
+  const lang = window.BANGZAI_LANG || "zh";
   const cat = (typeof CATEGORY_BY_ID !== "undefined" && CATEGORY_BY_ID[p.category]) || null;
   const dots = p.colors.map((c) => `<span class="dot" style="background:${c.hex}"></span>`).join("");
-  const colourWord = lang === "zh" ? "色" : (lang === "ru" ? "цветов" : "colours");
+  const nColors = p.colors.length;
+  const colourWord = lang === "zh" ? "色"
+    : (lang === "ru"
+      ? (nColors % 10 === 1 && nColors % 100 !== 11 ? "цвет" : (nColors % 10 >= 2 && nColors % 10 <= 4 && (nColors % 100 < 12 || nColors % 100 > 14) ? "цвета" : "цветов"))
+      : (nColors === 1 ? "colour" : "colours"));
+  const hasPhoto = !!bikePhoto(p);
+  const bg = hasPhoto ? bikePhotoBg(p) : "";
   return `<a class="model-card reveal" href="product.html?id=${p.id}">
-    <div class="imgwrap">${bikeArt(p, { lang })}<span class="floor"></span></div>
+    <div class="imgwrap${hasPhoto ? " has-photo" : ""}"${hasPhoto ? ` style="--photo-bg:${escapeAttr(bg)}"` : ""}>${bikeArt(p, { lang })}<span class="floor"></span></div>
     <div class="model-body">
       <span class="model-code"><b>${p.code}</b> <span>/ ${cat ? cat[lang] || cat.zh : ""}</span></span>
       <h3>${p.name[lang] || p.name.zh}</h3>
@@ -283,11 +302,23 @@ function modelCardHTML(p) {
   </a>`;
 }
 
+/* Background for the photo tile — matches the studio / room backdrop so the
+   contained photo blends into the card and stage around it. */
+function bikePhotoBg(product, opts = {}) {
+  if (!product) return "#ffffff";
+  const hex = opts.color ? String(opts.color).toUpperCase() : "";
+  if (hex && Array.isArray(product.colors)) {
+    const match = product.colors.find((c) => c.photo && String(c.hex).toUpperCase() === hex);
+    if (match && match.photoBg) return match.photoBg;
+  }
+  return product.photoBg || "#ffffff";
+}
+
 /* Localised value of a product field that may be a string or {zh,en,ru}. */
 function bikeword(obj) {
   if (obj == null) return "";
   if (typeof obj === "string") return obj;
-  const lang = window.KIDRIDER_LANG || "zh";
+  const lang = window.BANGZAI_LANG || "zh";
   if (obj[lang] != null) return obj[lang];
   if (lang === "ru" && window.RU && window.RU[obj.zh] != null) return window.RU[obj.zh];
   return obj.zh || "";
@@ -304,14 +335,15 @@ function escapeAttr(str) {
 /* Render the bike art into a container, replacing any previous content. */
 function mountBikeArt(el, product, opts = {}) {
   if (!el) return;
-  const lang = (window.KIDRIDER_LANG || "zh");
+  const lang = (window.BANGZAI_LANG || "zh");
   el.innerHTML = bikeArt(product, Object.assign({ lang }, opts));
 }
 
 /* Photo if available, otherwise the vector illustration. */
 function mediaMarkup(product, opts = {}) {
-  if (product.photo) {
-    return `<img src="${product.photo}" alt="${escapeAttr(product.name[opts.lang || "zh"] || product.code)}" data-bike-id="${product.id}" loading="lazy">`;
+  const photo = bikePhoto(product, opts);
+  if (photo) {
+    return `<img src="${photo}" alt="${escapeAttr(product.name[opts.lang || "zh"] || product.code)}" data-bike-id="${product.id}" loading="lazy">`;
   }
   return bikeArt(product, opts);
 }
