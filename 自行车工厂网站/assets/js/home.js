@@ -30,8 +30,7 @@
       const cover = items.find((p) => p.featured) || items[0];
       const coverPhoto = cover && (typeof bikePhoto === "function" ? bikePhoto(cover) : cover.photo);
       const coverBg = coverPhoto && typeof bikePhotoBg === "function" ? bikePhotoBg(cover) : "";
-      const cls = c.lead ? "line-card is-lead reveal" : "line-card reveal";
-      return `<a class="${cls}" href="products.html#${c.id}">
+      return `<a class="line-card reveal" href="products.html#${c.id}">
         <div class="imgwrap${coverPhoto ? " has-photo" : ""}"${coverPhoto ? ` style="--photo-bg:${escapeAttr(coverBg)}"` : ""}>${cover ? bikeArt(cover, { lang: lang() }) : ""}<span class="floor"></span></div>
         <div class="line-meta">
           <h3>${c[lang()] || c.zh}</h3>
@@ -93,7 +92,7 @@
     const apply = () => {
       if (!img.naturalWidth || !img.naturalHeight) return;
       const ratio = img.naturalWidth / img.naturalHeight;
-      stage.style.aspectRatio = Math.max(0.95, Math.min(1.5, ratio)).toFixed(3);
+      stage.style.aspectRatio = Math.max(0.65, Math.min(1.5, ratio)).toFixed(3);
     };
     if (img.complete && img.naturalWidth) apply();
     else img.addEventListener("load", apply);
@@ -118,7 +117,7 @@
     if (cap) cap.textContent = t("棚拍样车 · ", "Studio sample · ") + view.label;
 
     const meta = document.getElementById("focus-meta");
-    if (meta) meta.textContent = `${focusProduct.wheel} / ${L(focusProduct.gearing).toUpperCase()} / ${L(focusProduct.brake).toUpperCase()}`;
+    if (meta) meta.textContent = L(focusProduct.stageMeta) || `${focusProduct.wheel} / ${L(focusProduct.gearing).toUpperCase()} / ${L(focusProduct.brake).toUpperCase()}`;
 
     const thumbs = document.getElementById("focus-thumbs");
     if (thumbs) {

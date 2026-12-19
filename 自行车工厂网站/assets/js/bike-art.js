@@ -88,7 +88,17 @@ function bikeArt(product, opts = {}) {
   const isKids = type === "kids";
   const isCity = type === "city";
   const isFolding = type === "folding";
-  const isBalance = type === "balance";
+  const isScooter = type === "scooter";
+  const isStroller = type === "stroller";
+  const isSuitcase = type === "suitcase";
+  const isNonBike = isScooter || isStroller || isSuitcase;
+
+  let wheels = "";
+  if (!isNonBike) {
+    wheels = isFolding
+      ? bikeWheel(275, 445, 82, uid, light) + bikeWheel(725, 445, 82, uid, light)
+      : bikeWheel(255, 425, 96, uid, light) + bikeWheel(745, 425, 96, uid, light);
+  }
 
   let geometry = "";
   let extras = "";
@@ -244,32 +254,87 @@ function bikeArt(product, opts = {}) {
       <path d="M 275 445 L 250 505" stroke="#596172" stroke-width="5" stroke-linecap="round"/>
       ${bikeFender(275, 445)}
       ${bikeFender(725, 445)}`;
-  } else if (isBalance) {
-    const R = { x: 290, y: 445 }, F = { x: 710, y: 445 };
+  } else if (isScooter) {
+    /* Vector fallback for the kids scooter (side view). */
+    wheels = `
+      <g>
+        <circle cx="238" cy="474" r="44" fill="#1b1f27" stroke="#1b1f27" stroke-width="14"/>
+        <circle cx="238" cy="474" r="30" fill="none" stroke="#ece8de" stroke-width="9"/>
+        <path d="M 238 452 L 238 496 M 216 474 L 260 474" stroke="#c9c4b6" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="744" cy="474" r="52" fill="#1b1f27" stroke="#1b1f27" stroke-width="16"/>
+        <circle cx="744" cy="474" r="36" fill="none" stroke="#ece8de" stroke-width="10"/>
+        <path d="M 744 440 L 744 508 M 710 474 L 778 474 M 720 450 L 768 498 M 768 450 L 720 498" stroke="#e8e4dc" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="744" cy="474" r="10" fill="#c9c4b6"/>
+      </g>`;
     geometry = `
-      <path d="M ${R.x} ${R.y} L 440 420" ${frame}/>
-      <path d="M ${R.x} ${R.y} L 400 300" ${frame}/>
-      <path d="M 440 420 L 400 300" ${frame}/>
-      <path d="M 440 420 L 665 370" ${frame}/>
-      <path d="M 400 300 L 650 320" ${frame}/>
-      <path d="M 650 320 L 665 370" ${frame}/>
-      <path d="M 665 370 L 710 445" fill="none" stroke="#2b303b" stroke-width="17" stroke-linecap="round"/>
-      <path d="M 402 296 L 396 270" fill="none" stroke="#9aa2b1" stroke-width="8" stroke-linecap="round"/>
-      <rect x="346" y="254" width="92" height="17" rx="8.5" fill="#1b1f27"/>
-      <path d="M 354 254 L 430 254" stroke="${color}" stroke-width="3" opacity="0.5"/>
-      <path d="M 646 288 L 640 264" fill="none" stroke="#9aa2b1" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 600 268 C 622 254, 664 254, 686 264" fill="none" stroke="#2a2f3a" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 596 269 L 612 268" fill="none" stroke="#12151b" stroke-width="17" stroke-linecap="round"/>
-      <path d="M 674 265 L 692 265" fill="none" stroke="#12151b" stroke-width="17" stroke-linecap="round"/>
-      <path d="M 432 420 L 468 420" stroke="#2b303b" stroke-width="12" stroke-linecap="round"/>`;
-    extras = ``;
+      <path d="M 282 455 L 636 440 L 646 468 L 288 478 Z" fill="${color}" stroke="${darker}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 300 452 C 328 428, 372 428, 402 452" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 668 456 L 706 130" fill="none" stroke="${color}" stroke-width="17" stroke-linecap="round"/>
+      <path d="M 664 458 L 700 136" fill="none" stroke="${lighter}" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+      <rect x="668" y="296" width="40" height="15" rx="5" transform="rotate(-8 688 304)" fill="#12151b"/>
+      <rect x="652" y="404" width="34" height="13" rx="5" transform="rotate(-8 669 410)" fill="#12151b"/>
+      <circle cx="650" cy="452" r="11" fill="#12151b"/>
+      <circle cx="650" cy="452" r="4" fill="#9aa2b1"/>
+      <path d="M 586 134 C 652 116, 728 116, 796 134" fill="none" stroke="${color}" stroke-width="15" stroke-linecap="round"/>
+      <path d="M 580 136 L 624 128" stroke="#2a2f3a" stroke-width="24" stroke-linecap="round"/>
+      <path d="M 760 128 L 804 136" stroke="#2a2f3a" stroke-width="24" stroke-linecap="round"/>`;
+    extras = `<ellipse cx="500" cy="540" rx="330" ry="20" fill="rgba(0,0,0,0.38)"/>`;
+  } else if (isStroller) {
+    /* Vector fallback for the push trike / stroller (side view). */
+    wheels = `
+      <g>
+        <circle cx="252" cy="506" r="32" fill="#1b1f27" stroke="#1b1f27" stroke-width="12"/>
+        <circle cx="252" cy="506" r="15" fill="none" stroke="#e8e4dc" stroke-width="7"/>
+        <circle cx="178" cy="500" r="25" fill="#1b1f27" stroke="#1b1f27" stroke-width="10"/>
+        <circle cx="178" cy="500" r="11" fill="none" stroke="#e8e4dc" stroke-width="6"/>
+        <circle cx="752" cy="486" r="50" fill="#1b1f27" stroke="#1b1f27" stroke-width="14"/>
+        <circle cx="752" cy="486" r="30" fill="none" stroke="#e8e4dc" stroke-width="9"/>
+        <path d="M 752 464 L 752 508 M 730 486 L 774 486" stroke="#c9c4b6" stroke-width="5" stroke-linecap="round"/>
+      </g>`;
+    geometry = `
+      <path d="M 748 486 L 520 398 M 690 420 L 270 500 M 520 398 L 350 448" fill="none" stroke="#9aa2b1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 742 400 L 508 330 L 292 438" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M 512 372 L 614 372 L 646 384 L 646 440 L 482 440 L 482 384 Z" fill="${color}"/>
+      <path d="M 470 300 C 520 282, 580 282, 630 300 L 640 366 C 590 384, 520 384, 472 366 Z" fill="${color}" stroke="${darker}" stroke-width="5"/>
+      <path d="M 484 356 C 540 372, 590 372, 634 354" fill="none" stroke="#f2efe6" stroke-width="7" opacity="0.75"/>
+      <path d="M 486 304 C 520 212, 610 212, 654 300 C 600 328, 540 326, 486 304 Z" fill="${color}" stroke="${darker}" stroke-width="5"/>
+      <path d="M 492 310 C 546 286, 608 286, 652 306" fill="none" stroke="${lighter}" stroke-width="6" opacity="0.6"/>
+      <path d="M 640 300 L 752 150" fill="none" stroke="#9aa2b1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 640 300 L 700 220" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 704 148 L 800 136" stroke="#2a2f3a" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 696 150 L 722 147 M 782 138 L 806 136" stroke="#12151b" stroke-width="26" stroke-linecap="round"/>
+      <rect x="504" y="446" width="128" height="42" rx="18" fill="${darker}" opacity="0.9"/>
+      <ellipse cx="470" cy="318" rx="14" ry="60" fill="#f2efe6" opacity="0.5" transform="rotate(18 470 318)"/>`;
+    extras = `<ellipse cx="490" cy="556" rx="380" ry="22" fill="rgba(0,0,0,0.34)"/>`;
+  } else if (isSuitcase) {
+    /* Vector fallback for the ride-on suitcase (side view). */
+    wheels = `
+      <g>
+        <circle cx="390" cy="520" r="30" fill="#1b1f27"/><circle cx="390" cy="520" r="13" fill="#e8e4dc"/>
+        <circle cx="640" cy="516" r="34" fill="#1b1f27"/><circle cx="640" cy="516" r="15" fill="#e8e4dc"/>
+        <circle cx="458" cy="524" r="22" fill="#2b303b"/><circle cx="458" cy="524" r="9" fill="#c9c4b6"/>
+        <circle cx="712" cy="512" r="22" fill="#2b303b"/><circle cx="712" cy="512" r="9" fill="#c9c4b6"/>
+      </g>`;
+    geometry = `
+      <path d="M 544 256 L 656 118" fill="none" stroke="#c9ced6" stroke-width="15" stroke-linecap="round"/>
+      <path d="M 548 252 L 660 116" fill="none" stroke="#f4f6f8" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+      <rect x="604" y="212" width="76" height="14" rx="7" fill="#9aa2b1" transform="rotate(-4 642 219)"/>
+      <path d="M 662 108 L 758 116" stroke="#c9ced6" stroke-width="17" stroke-linecap="round"/>
+      <path d="M 656 108 L 688 110 M 738 115 L 764 117" stroke="#2a2f3a" stroke-width="24" stroke-linecap="round"/>
+      <rect x="330" y="252" width="352" height="256" rx="46" fill="${color}" stroke="${darker}" stroke-width="6"/>
+      <path d="M 382 262 C 470 256, 600 256, 676 262 L 682 498 C 600 504, 470 504, 382 498 Z" fill="#f7f8f4" stroke="#12151b" stroke-width="6"/>
+      <path d="M 470 332 C 500 300, 540 300, 560 332 M 480 404 C 520 372, 562 372, 596 404" fill="none" stroke="${color}" stroke-width="6" opacity="0.85"/>
+      <rect x="488" y="386" width="106" height="26" rx="6" fill="none" stroke="${color}" stroke-width="6" opacity="0.85"/>
+      <path d="M 398 396 C 384 420, 386 452, 414 468" fill="none" stroke="#c9ced6" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="506" cy="252" rx="92" ry="14" fill="${color}" stroke="${darker}" stroke-width="4"/>
+      <path d="M 330 336 L 330 420" stroke="${lighter}" stroke-width="8" opacity="0.6" stroke-linecap="round"/>`;
+    extras = `<ellipse cx="530" cy="550" rx="330" ry="20" fill="rgba(0,0,0,0.28)"/>`;
   }
 
   return `<svg viewBox="0 0 1000 600" class="bike-svg" role="img" aria-label="${escapeAttr(label)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
     ${defs}
-    <ellipse cx="500" cy="543" rx="365" ry="24" fill="rgba(0,0,0,0.42)"/>
-    ${bikeWheel(isFolding || isBalance ? 275 : 255, isFolding || isBalance ? 445 : 425, isFolding || isBalance ? 82 : 96, uid, light)}
-    ${bikeWheel(isFolding || isBalance ? 725 : 745, isFolding || isBalance ? 445 : 425, isFolding || isBalance ? 82 : 96, uid, light)}
+    ${isNonBike ? "" : `<ellipse cx="500" cy="543" rx="365" ry="24" fill="rgba(0,0,0,0.42)"/>`}
+    ${wheels}
     ${geometry}
     ${drivetrain}
     ${extras}
@@ -293,7 +358,7 @@ function modelCardHTML(p) {
     <div class="model-body">
       <span class="model-code"><b>${p.code}</b> <span>/ ${cat ? cat[lang] || cat.zh : ""}</span></span>
       <h3>${p.name[lang] || p.name.zh}</h3>
-      <span class="model-spec">${p.wheel} / ${p.gearing[lang] || p.gearing.zh} / ${p.weight}</span>
+      <span class="model-spec">${bikeword(p.tableSpec) || `${p.wheel} / ${bikeword(p.gearing)} / ${p.weight}`}</span>
       <div class="model-colors">
         <span class="dots" aria-hidden="true">${dots}</span>
         <span class="finishes">${p.colors.length} ${colourWord}</span>

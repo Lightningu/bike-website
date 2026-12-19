@@ -41,19 +41,23 @@
     observeReveals(list);
   }
 
+  const specOf = (p) => w(p.tableSpec) || `${p.wheel} / ${w(p.gearing)} / ${w(p.brake)}`;
+
   function renderTable() {
     if (!tbody) return;
-    tbody.innerHTML = PRODUCTS.map((p) => `<tr>
+    tbody.innerHTML = PRODUCTS.map((p) => {
+      const cat = CATEGORY_BY_ID[p.category];
+      return `<tr>
       <td class="cat-code"><a href="product.html?id=${p.id}">${p.code}</a></td>
       <td class="cat-model">${p.name[lang()] || p.name.zh}</td>
-      <td>${p.wheel}</td>
-      <td>${w(p.gearing)}</td>
-      <td>${w(p.brake)}</td>
+      <td>${cat ? (cat[lang()] || cat.zh) : ""}</td>
+      <td>${specOf(p)}</td>
       <td>${w(p.age)}</td>
       <td>${p.carton}</td>
       <td>${w(p.pcs40hq)}</td>
-      <td class="cat-cta"><a href="product.html?id=${p.id}">${t("查看", "View")}</a></td>
-    </tr>`).join("");
+      <td class="cat-cta"><a href="product.html?id=${p.id}">${t("查看", "View", "Открыть")}</a></td>
+    </tr>`;
+    }).join("");
   }
 
   let observer = null;

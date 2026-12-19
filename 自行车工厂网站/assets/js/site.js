@@ -75,10 +75,10 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="BANGZAI 棒仔童车"
-         data-zh-aria="BANGZAI 棒仔童车" data-en-aria="BANGZAI children's bikes" data-ru-aria="BANGZAI — детские велосипеды">
+         data-zh-aria="BANGZAI 棒仔童车" data-en-aria="BANGZAI kids' bikes and ride-on gear" data-ru-aria="BANGZAI — детские велосипеды и товары для прогулок">
         <svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>
         <span class="brand-word">BANGZAI</span>
-        <span class="brand-cn" data-zh="棒仔" data-en="KIDS BIKES" data-ru="ДЕТСКИЕ ВЕЛОСИПЕДЫ">棒仔</span>
+        <span class="brand-cn" data-zh="棒仔" data-en="KIDS &amp; RIDE-ON" data-ru="ДЕТСКИЕ ТОВАРЫ">棒仔</span>
       </a>
       <nav class="nav-links" aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main navigation" data-ru-aria="Основная навигация">${linksHtml}</nav>
       <div class="lang" aria-label="Language" data-zh-aria="语言" data-en-aria="Language" data-ru-aria="Язык">${langSwitch}
@@ -123,9 +123,9 @@
             <svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>
             <span class="brand-word">BANGZAI</span>
           </a>
-          <p class="plate-cap" data-zh="12–26 英寸儿童自行车、平衡车与儿童山地车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。"
-             data-en="Children's bikes, balance bikes and kids' mountain bikes from 12 to 26 inches. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs."
-             data-ru="Детские велосипеды, беговелы и детские горные велосипеды 12–26 дюймов. Напрямую с фабрики в Пинсяне, Хэбэй; OEM / ODM и сборные контейнеры.">12–26 英寸儿童自行车、平衡车与儿童山地车制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
+          <p class="plate-cap" data-zh="12–26 英寸儿童自行车与山地车、儿童滑板车、遛娃神器与遛娃行李箱制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。"
+             data-en="Kids' bikes and mountain bikes from 12 to 26 inches, kids' scooters, push trikes and ride-on suitcases. Factory-direct from Pingxiang, Hebei, with OEM / ODM and mixed-container programs."
+             data-ru="Детские и горные велосипеды 12–26 дюймов, детские самокаты, прогулочные велоколяски и чемоданы-каталки. Напрямую с фабрики в Пинсяне, Хэбэй; OEM / ODM и сборные контейнеры.">12–26 英寸儿童自行车与山地车、儿童滑板车、遛娃神器与遛娃行李箱制造。河北平乡工厂直供，支持 OEM / ODM 与混装拼柜。</p>
         </div>
         <div class="foot-cols">
           <div class="foot-col">
@@ -146,9 +146,11 @@
             <ul>
               <li><span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}" data-ru="${SITE.company.ru}">${SITE.company.zh}</span></li>
               <li><span data-zh="${SITE.address.zh}" data-en="${SITE.address.en}" data-ru="${SITE.address.ru}">${SITE.address.zh}</span></li>
-              <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-              <li><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li>
-              <li><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><span data-zh="公司邮箱：" data-en="Company email: " data-ru="Корпоративная почта: ">公司邮箱：</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+              <li><span data-zh="手机号 1：" data-en="Mobile 1: " data-ru="Мобильный 1: ">手机号 1：</span><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li>
+              <li><span data-zh="WhatsApp 1：" data-en="WhatsApp 1: " data-ru="WhatsApp 1: ">WhatsApp 1：</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phone}</a></li>
+              <li><span data-zh="手机号 2：" data-en="Mobile 2: " data-ru="Мобильный 2: ">手机号 2：</span><a href="tel:${SITE.phone2Href}">${SITE.phone2}</a></li>
+              <li><span data-zh="WhatsApp 2：" data-en="WhatsApp 2: " data-ru="WhatsApp 2: ">WhatsApp 2：</span><a href="https://wa.me/${SITE.whatsapp2}" target="_blank" rel="noopener">${SITE.phone2}</a></li>
             </ul>
           </div>
         </div>
@@ -298,7 +300,7 @@
 
   /* ---------------- inquiry forms (Web3Forms) ---------------- */
   const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-  const FORM_ACCESS_KEY = "eb8bc2f9-6132-4e51-b93f-ea2328b0faec";
+  const FORM_ACCESS_KEY = "5ecfb5ee-8256-4426-9413-4a8804188a34";
 
   function setFormStatus(status, html, kind) {
     if (!status) return;

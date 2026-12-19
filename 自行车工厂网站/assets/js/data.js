@@ -25,14 +25,17 @@ const SITE = {
     ru: "Пинсян, Синтай, Хэбэй, Китай"
   },
   address: {
-    zh: "中国河北省邢台市平乡县童车产业园 3 号车间",
-    en: "Workshop 3, Children's Bicycle Industrial Park, Pingxiang, Xingtai, Hebei, China",
-    ru: "Цех № 3, Промышленный парк детских велосипедов, уезд Пинсян, Синтай, Хэбэй, Китай"
+    zh: "中国河北省邢台市平乡县",
+    en: "Pingxiang County, Xingtai, Hebei, China",
+    ru: "уезд Пинсян, Синтай, Хэбэй, Китай"
   },
-  phone: "+86 138 0000 0000",       // ← 替换为真实电话
-  phoneHref: "+8613800000000",
-  whatsapp: "8613800000000",        // ← 替换为真实 WhatsApp 号（国际格式，无 +）
-  email: "sales@kidrider.cn",       // ← 替换为真实邮箱
+  phone: "+86 177 3193 7636",
+  phoneHref: "+8617731937636",
+  whatsapp: "8617731937636",        // 与 phone 同一号码；国际格式：国家码 + 号码，无 + 与空格
+  phone2: "+86 134 0015 7377",
+  phone2Href: "+8613400157377",
+  whatsapp2: "8613400157377",       // 与 phone2 同一号码
+  email: "sales@bangzaibike.com",   // Cloudflare Email Routing 转发邮箱
   hours: {
     zh: "周一至周六 08:30 – 18:00（北京时间）",
     en: "Mon – Sat, 08:30 – 18:00 (GMT+8)",
@@ -40,25 +43,13 @@ const SITE = {
   },
   established: 2009,
   stats: {
-    models: 15,
+    models: 17,
     sizeRange: "12–26″",
     monthly: "8,000"
   }
 };
 
 const CATEGORIES = [
-  {
-    id: "balance",
-    zh: "平衡滑步车",
-    en: "Balance Bikes",
-    ru: "Беговелы",
-    spec: {
-      zh: "12 寸 / 2.8 kg / 2–5 岁",
-      en: '12" / 2.8 kg / ages 2–5',
-      ru: '12" / 2,8 кг / 2–5 лет'
-    },
-    lead: false
-  },
   {
     id: "kids",
     zh: "儿童自行车",
@@ -68,8 +59,7 @@ const CATEGORIES = [
       zh: "12–20 寸 / 辅助轮 · 车篮 / 3–10 岁",
       en: '12–20" / training wheels · basket / ages 3–10',
       ru: '12–20" / доп. колёса · корзина / 3–10 лет'
-    },
-    lead: true
+    }
   },
   {
     id: "geared",
@@ -80,8 +70,40 @@ const CATEGORIES = [
       zh: "16–26 寸 / 7 速 / 碟刹",
       en: '16–26" / 7 speed / disc brakes',
       ru: '16–26" / 7 скоростей / дисковые тормоза'
-    },
-    lead: false
+    }
+  },
+  {
+    id: "scooter",
+    zh: "儿童滑板车",
+    en: "Kids Scooters",
+    ru: "Детские самокаты",
+    spec: {
+      zh: "两轮 / 3–8 岁 / 车把 70–100 cm",
+      en: "2-wheel / ages 3–8 / 70–100 cm bars",
+      ru: "2 колеса / 3–8 лет / руль 70–100 см"
+    }
+  },
+  {
+    id: "stroller",
+    zh: "遛娃神器",
+    en: "Push Trikes",
+    ru: "Прогулочные велоколяски",
+    spec: {
+      zh: "四轮手推 / 9–36 个月 / 3 色",
+      en: "4-wheel push trike / 9–36 months / 3 colours",
+      ru: "4-колёсный велотолкатель / 9–36 мес. / 3 цвета"
+    }
+  },
+  {
+    id: "suitcase",
+    zh: "遛娃行李箱",
+    en: "Ride-On Suitcases",
+    ru: "Детские чемоданы-каталки",
+    spec: {
+      zh: "20 寸 / 3–8 岁 / 承重 50 kg",
+      en: "20-inch / ages 3–8 / 50 kg load",
+      ru: "20 дюймов / 3–8 лет / нагрузка 50 кг"
+    }
   }
 ];
 
@@ -103,52 +125,6 @@ const SPEC_LABELS = {
 };
 
 const PRODUCTS = [
-  {
-    id: "kr-b12",
-    code: "KR-B12",
-    category: "balance",
-    type: "balance",
-    featured: false,
-    badge: { zh: "入门首选", en: "First bike", ru: "Первый велосипед" },
-    name: { zh: "12 寸儿童平衡滑步车", en: '12" Kids Balance Bike', ru: 'Беговел 12" для детей' },
-    tagline: { zh: "先学平衡，再学骑行", en: "Balance first, pedals later", ru: "Сначала баланс, потом педали" },
-    summary: {
-      zh: "为 2–5 岁幼儿设计的第一台车。无脚踏结构让孩子专注掌握平衡与转向，低跨点车架方便上下车，EVA 免充气轮胎不怕扎。",
-      en: "A first bike for ages 2–5. The pedal-free design lets children focus on balance and steering, the low standover makes mounting easy, and puncture-proof EVA tires handle any playground.",
-      ru: "Первый велосипед для детей 2–5 лет. Без педалей ребёнок учится держать равновесие и рулить, низкая рама облегчает посадку, а шины EVA не боятся проколов."
-    },
-    color: "#8FD3B6",
-    colors: [
-      { hex: "#8FD3B6", zh: "薄荷绿", en: "Mint", ru: "Мятный" },
-      { hex: "#FF7A59", zh: "珊瑚橙", en: "Coral", ru: "Коралловый" },
-      { hex: "#7EC8F2", zh: "天空蓝", en: "Sky Blue", ru: "Голубой" }
-    ],
-    wheel: '12″',
-    frame: { zh: "高碳钢低跨点车架", en: "High-carbon steel, low standover", ru: "Высокоуглеродистая сталь, низкая посадка" },
-    age: { zh: "2–5 岁", en: "2–5 years", ru: "2–5 лет" },
-    height: { zh: "85–110 cm", en: "85–110 cm", ru: "85–110 см" },
-    weight: "2.8 kg",
-    load: "30 kg",
-    brake: { zh: "后轮鼓刹（选配）", en: "Rear drum brake (optional)", ru: "Задний барабанный тормоз (опция)" },
-    gearing: { zh: "无脚踏 / 单速", en: "Pedal-free / single speed", ru: "Без педалей / одна скорость" },
-    fork: { zh: "钢制前叉", en: "Steel fork", ru: "Стальная вилка" },
-    tire: { zh: "12 × 1.75 EVA 免充气胎", en: "12 × 1.75 EVA airless", ru: "12 × 1.75 EVA, бескамерные" },
-    carton: "78 × 18 × 32 cm",
-    cbm: "0.045 m³",
-    pcs40hq: { zh: "1,050 台", en: "1,050 pcs", ru: "1 050 шт." },
-    moq: { zh: "100 台 / 款", en: "100 pcs / model", ru: "100 шт. / модель" },
-    features: [
-      { zh: "可调座高 33–43 cm", en: "Seat height 33–43 cm", ru: "Высота седла 33–43 см" },
-      { zh: "360° 限位转向", en: "360° steering limiter", ru: "Ограничитель поворота 360°" },
-      { zh: "EVA 免充气轮胎", en: "Puncture-proof EVA tires", ru: "Шины EVA без проколов" },
-      { zh: "圆角安全螺母", en: "Rounded safety hardware", ru: "Скруглённый крепёж" }
-    ],
-    options: [
-      { zh: "车架颜色定制", en: "Custom frame colors", ru: "Индивидуальный цвет рамы" },
-      { zh: "品牌贴花", en: "Brand decals", ru: "Брендированные наклейки" },
-      { zh: "彩盒包装", en: "Color-box packing", ru: "Цветная коробка" }
-    ]
-  },
   {
     id: "kr-ch16",
     code: "KR-CH16",
@@ -208,7 +184,7 @@ const PRODUCTS = [
   // 实拍图约定：photo 为默认展示图；每个颜色在 colors[].photo 绑定对应照片；
   // photoBg 为照片底色（CSS 背景值），用于卡片 / 详情页留白处与照片融合，
   // 单独颜色可在 colors[].photoBg 覆盖。照片缺失或加载失败会自动回退到内置 SVG。
-  // 注：以下 13 款车型的重量、承重、外箱、体积与 40HQ 装载为按对应轮径的估算值，
+  // 注：以下 14 款自行车车型的重量、承重、外箱、体积与 40HQ 装载为按对应轮径的估算值，
   // 请替换为工厂实际数据。12–20 寸童车的重量 / 外箱按 16 寸、KR-MT1 按 20 寸、
   // KR-MT2 按 24 寸估算。
   // ------------------------------------------------------------------------
@@ -463,7 +439,7 @@ const PRODUCTS = [
     code: "KR-K07",
     category: "kids",
     type: "city",
-    featured: true,
+    featured: false,
     photo: "assets/img/kr-k07-lightpink.jpg",
     photoBg: "#ffffff",
     badge: { zh: "娃娃座", en: "Doll seat", ru: "Сиденье для куклы" },
@@ -849,6 +825,296 @@ const PRODUCTS = [
       { zh: "挡泥板 / 后货架", en: "Mudguards / rear rack", ru: "Крылья / задний багажник" },
       { zh: "定制涂装与贴花", en: "Custom paint & decals", ru: "Индивидуальная окраска и наклейки" },
       { zh: "液压碟刹", en: "Hydraulic disc brakes", ru: "Гидравлические дисковые тормоза" }
+    ]
+  },
+  // ------------------------------------------------------------------------
+  // 新增产品线：儿童滑板车 / 遛娃神器 / 遛娃行李箱（各 1 款实拍样机）
+  // 注：工厂未提供参数表，以下重量、承重、尺寸、外箱、体积与 40HQ 装载均为
+  // 按样机照片与同类产品估算的参考值，量产前请替换为工厂实测数据。
+  // 样机照片上的 “SCOOTER”“Baby Qiao”“BABY QIAO” 为样机图案/标识，量产可替换。
+  // 可选扩展字段（product.js / products.js / bike-art.js 自动读取）：
+  //   keyStats   详情页顶部 3 个核心数据 [{ value, label }]
+  //   stageMeta  详情页主图下方参数摘要
+  //   specGroups 自定义规格分组 [{ title, rows: [{ label, value }] }]
+  //   logiRows   自定义包装与装柜行 [{ label, value, pcs? }]
+  //   tableSpec  卡片与目录表“核心规格”摘要
+  //   caption    主图说明前缀；views 自定义细节视图 [{ label, tf }]
+  // ------------------------------------------------------------------------
+  {
+    id: "kr-sc01",
+    code: "KR-SC01",
+    category: "scooter",
+    type: "scooter",
+    featured: true,
+    photo: "assets/img/kr-sc01-purple.jpg",
+    photoBg: "linear-gradient(to bottom, #d9bb8d 0%, #cbab7c 58%, #a59e9d 74%, #999a9e 100%)",
+    badge: { zh: "新款实拍", en: "New arrival", ru: "Новинка" },
+    name: { zh: "两轮儿童滑板车", en: "Two-Wheel Kids Scooter", ru: "Двухколёсный детский самокат" },
+    tagline: { zh: "一踩一蹬，从小区滑到公园", en: "Kick, glide and grow — from the block to the park", ru: "Оттолкнулся и поехал — от двора до парка" },
+    summary: {
+      zh: "梅子紫两轮儿童滑板车：T 型车把配 TPR 防滑把套，立杆高度 70–100 cm 可调并带锁紧夹环，踏板处可折叠收纳。加宽防滑踏板搭配白色三辐 PU 轮，后轮挡泥板兼作脚刹。铝制车架与立杆，适合 3–8 岁、身高 95–140 cm 的孩子；踏板图案可按客户图稿定制。",
+      en: "A two-wheel kids scooter in Plum Purple: T-bar with TPR grips, a 70–100 cm height-adjustable stem with locking clamp, and a fold hinge at the deck. The wide anti-slip deck rides on white three-spoke PU wheels, with a rear fender that doubles as a foot brake. Aluminium frame and stem for ages 3–8 and riders 95–140 cm; the deck print can be replaced with the buyer's own artwork.",
+      ru: "Двухколёсный детский самокат в сливовом цвете: Т-образный руль с противоскользящими грипсами TPR, регулируемая по высоте стойка 70–100 см с зажимом и складной механизм у деки. Широкая нескользящая дека на белых трёхспицевых колёсах PU, заднее крыло работает как ножной тормоз. Алюминиевая рама и стойка, для детей 3–8 лет ростом 95–140 см; рисунок на деке можно заменить на макет заказчика."
+    },
+    color: "#5E3048",
+    colors: [
+      { hex: "#5E3048", zh: "梅子紫", en: "Plum Purple", ru: "Сливовый", photo: "assets/img/kr-sc01-purple.jpg" }
+    ],
+    wheel: "120 mm",
+    frame: { zh: "铝合金车架与立杆", en: "Aluminium frame & stem", ru: "Алюминиевая рама и стойка" },
+    age: { zh: "3–8 岁", en: "3–8 years", ru: "3–8 лет" },
+    height: { zh: "95–140 cm", en: "95–140 cm", ru: "95–140 см" },
+    weight: "3.8 kg",
+    load: "80 kg",
+    brake: { zh: "后挡泥板脚刹", en: "Rear fender foot brake", ru: "Ножной тормоз-крыло сзади" },
+    gearing: { zh: "两轮 / 脚蹬滑行", en: "2-wheel / kick glide", ru: "2 колеса / разгон ногой" },
+    fork: { zh: "铝合金立杆，70–100 cm 可调", en: "Aluminium stem, 70–100 cm adjustable", ru: "Алюминиевая стойка, регулировка 70–100 см" },
+    tire: { zh: "120 mm PU 轮（白色三辐轮毂）", en: "120 mm PU wheels (white 3-spoke hubs)", ru: "Колёса PU 120 мм (белые трёхспицевые)" },
+    carton: "69 × 16 × 30 cm",
+    cbm: "0.033 m³",
+    pcs40hq: { zh: "1,700 台", en: "1,700 pcs", ru: "1 700 шт." },
+    moq: { zh: "200 台 / 款", en: "200 pcs / model", ru: "200 шт. / модель" },
+    keyStats: [
+      { value: "70–100 cm", label: { zh: "车把高度", en: "Handlebar height", ru: "Высота руля" } },
+      { value: "3.8 kg", label: { zh: "整车重量", en: "Weight", ru: "Вес" } },
+      { value: "80 kg", label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" } }
+    ],
+    stageMeta: { zh: "两轮滑板车 / 3–8 岁 / 车把 70–100 cm 可调", en: "2-wheel scooter / ages 3–8 / 70–100 cm adjustable bars", ru: "Двухколёсный самокат / 3–8 лет / руль 70–100 см" },
+    tableSpec: { zh: "两轮 / 车把 70–100 cm / 3.8 kg", en: "2-wheel / 70–100 cm bars / 3.8 kg", ru: "2 колеса / руль 70–100 см / 3,8 кг" },
+    caption: { zh: "样机实拍 · ", en: "Sample photo · ", ru: "Фото образца · " },
+    views: [
+      { label: { zh: "侧面", en: "Side", ru: "Сбоку" }, tf: "none" },
+      { label: { zh: "车把与立杆", en: "Bars & stem", ru: "Руль и стойка" }, tf: "translate(0%, 34%) scale(1.9)" },
+      { label: { zh: "踏板与轮组", en: "Deck & wheels", ru: "Дека и колёса" }, tf: "translate(0%, -32%) scale(1.9)" }
+    ],
+    specGroups: [
+      {
+        title: { zh: "尺寸与车架", en: "Size & frame", ru: "Размеры и рама" },
+        rows: [
+          { label: { zh: "轮径", en: "Wheel size", ru: "Размер колёс" }, value: { zh: "120 mm PU 轮（白色三辐轮毂）", en: "120 mm PU wheels (white 3-spoke hubs)", ru: "Колёса PU 120 мм (белые трёхспицевые)" } },
+          { label: { zh: "车架", en: "Frame", ru: "Рама" }, value: { zh: "铝合金车架与立杆", en: "Aluminium frame & stem", ru: "Алюминиевая рама и стойка" } },
+          { label: { zh: "适用年龄", en: "Rider age", ru: "Возраст райдера" }, value: { zh: "3–8 岁", en: "3–8 years", ru: "3–8 лет" } },
+          { label: { zh: "建议身高", en: "Rider height", ru: "Рост райдера" }, value: { zh: "95–140 cm", en: "95–140 cm", ru: "95–140 см" } },
+          { label: { zh: "车把高度", en: "Handlebar height", ru: "Высота руля" }, value: { zh: "70–100 cm 可调", en: "70–100 cm, adjustable", ru: "70–100 см, регулируемая" } },
+          { label: { zh: "整车重量", en: "Weight", ru: "Вес" }, value: "3.8 kg" },
+          { label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" }, value: "80 kg" }
+        ]
+      },
+      {
+        title: { zh: "配置", en: "Equipment", ru: "Оснащение" },
+        rows: [
+          { label: { zh: "车把", en: "Handlebar", ru: "Руль" }, value: { zh: "T 型车把 + TPR 防滑把套", en: "T-bar with TPR grips", ru: "Т-образный руль с грипсами TPR" } },
+          { label: { zh: "踏板", en: "Deck", ru: "Дека" }, value: { zh: "加宽防滑踏板，踏板处可折叠", en: "Wide anti-slip deck with fold hinge", ru: "Широкая нескользящая дека со складным узлом" } },
+          { label: { zh: "立杆锁紧", en: "Stem clamp", ru: "Зажим стойки" }, value: { zh: "锁紧夹环", en: "Locking clamp", ru: "Зажимной хомут" } },
+          { label: { zh: "刹车", en: "Brake", ru: "Тормоз" }, value: { zh: "后挡泥板脚刹", en: "Rear fender foot brake", ru: "Ножной тормоз-крыло сзади" } },
+          { label: { zh: "轮组", en: "Wheels", ru: "Колёса" }, value: { zh: "白色三辐 PU 轮", en: "White 3-spoke PU wheels", ru: "Белые трёхспицевые колёса PU" } }
+        ]
+      }
+    ],
+    logiRows: [
+      { label: { zh: "外箱尺寸", en: "Carton size", ru: "Размер коробки" }, value: "69 × 16 × 30 cm" },
+      { label: { zh: "单箱体积", en: "Carton volume", ru: "Объём коробки" }, value: "0.033 m³" },
+      { label: { zh: "40HQ 装载", en: "Units per 40HQ", ru: "Штук в 40HQ" }, value: { zh: "1,700 台", en: "1,700 pcs", ru: "1 700 шт." }, pcs: true },
+      { label: { zh: "起订量", en: "MOQ", ru: "MOQ" }, value: { zh: "200 台 / 款", en: "200 pcs / model", ru: "200 шт. / модель" } }
+    ],
+    features: [
+      { zh: "T 型车把配 TPR 防滑把套", en: "T-bar with TPR grips", ru: "Т-образный руль с грипсами TPR" },
+      { zh: "立杆 70–100 cm 高度可调", en: "70–100 cm adjustable stem", ru: "Стойка с регулировкой 70–100 см" },
+      { zh: "锁紧夹环，调节后固定牢靠", en: "Locking clamp holds the setting", ru: "Зажим надёжно фиксирует стойку" },
+      { zh: "踏板处折叠结构，收纳方便", en: "Fold hinge at the deck for storage", ru: "Складной механизм у деки для хранения" },
+      { zh: "加宽防滑踏板，图案可定制", en: "Wide anti-slip deck with custom print", ru: "Широкая нескользящая дека с индивидуальным принтом" },
+      { zh: "白色三辐 PU 轮与后挡泥板脚刹", en: "White 3-spoke PU wheels & rear fender brake", ru: "Белые трёхспицевые колёса PU и ножной тормоз-крыло" }
+    ],
+    options: [
+      { zh: "踏板图案替换为客户图稿", en: "Deck artwork replaced with customer design", ru: "Рисунок деки по макету заказчика" },
+      { zh: "车架颜色与表面处理", en: "Frame colours & finish", ru: "Цвета рамы и покрытие" },
+      { zh: "轮毂与把套配色", en: "Wheel & grip colour matching", ru: "Подбор цвета колёс и грипсов" },
+      { zh: "彩盒与品牌包装", en: "Colour box & branded packing", ru: "Цветная коробка и брендированная упаковка" }
+    ]
+  },
+  {
+    id: "kr-wk01",
+    code: "KR-WK01",
+    category: "stroller",
+    type: "stroller",
+    featured: true,
+    photo: "assets/img/kr-wk01-white.jpg",
+    photoBg: "linear-gradient(to bottom, #ecebf5, #e6e4ef)",
+    badge: { zh: "新款实拍", en: "New arrival", ru: "Новинка" },
+    name: { zh: "四轮手推遛娃神器", en: "4-Wheel Push Trike", ru: "Четырёхколёсная прогулочная велоколяска" },
+    tagline: { zh: "推得稳、坐得舒服，三色可选", en: "Stable to push, comfy to ride — three colours", ru: "Удобно толкать, мягко сидеть — три цвета" },
+    summary: {
+      zh: "四轮手推遛娃神器：T 型推把、五点式安全带、环形安全护栏与可拆卸餐盘，配脚踏和座下置物篮。前轮可万向转动，后轮加大并带脚刹，车架可折叠收纳。云朵白（无篷）、樱花粉（带遮阳篷）、松果绿（带遮阳篷）三款配色；照片中“Baby Qiao”为样机标识，量产可替换为客户品牌。",
+      en: "A four-wheel push trike with a T-bar push handle, five-point harness, safety bar and removable front tray, plus footrest and under-seat basket. Swivel front wheels and larger rear wheels with a foot brake; the frame folds for storage. Three colourways — Cloud White (no canopy), Sakura Pink (with canopy) and Pine Green (with canopy). The Baby Qiao branding in the photos is the sample mark and can be replaced with your own.",
+      ru: "Четырёхколёсная прогулочная велоколяска: Т-образная ручка для толкания, ремни безопасности на 5 точек, дуга безопасности и съёмный передний столик, а также подножка и корзина под сиденьем. Поворотные передние колёса и увеличенные задние колёса с ножным тормозом; рама складывается для хранения. Три расцветки: облачно-белая (без капюшона), «Розовый сакуры» (с капюшоном) и хвойно-зелёная (с капюшоном). Надпись Baby Qiao на фото — маркировка образца, её можно заменить на ваш бренд."
+    },
+    color: "#F2A7BC",
+    colors: [
+      { hex: "#E9DFD0", zh: "云朵白", en: "Cloud White", ru: "Облачно-белый", photo: "assets/img/kr-wk01-white.jpg" },
+      { hex: "#F2A7BC", zh: "樱花粉", en: "Sakura Pink", ru: "Розовый сакуры", photo: "assets/img/kr-wk01-pink.jpg" },
+      { hex: "#647A4E", zh: "松果绿", en: "Pine Green", ru: "Хвойно-зелёный", photo: "assets/img/kr-wk01-green.jpg" }
+    ],
+    wheel: "四轮（前 2 + 后 2）",
+    frame: { zh: "可折叠车架", en: "Folding frame", ru: "Складная рама" },
+    age: { zh: "9–36 个月", en: "9–36 months", ru: "9–36 мес." },
+    height: { zh: "70–105 cm", en: "70–105 cm", ru: "70–105 см" },
+    weight: "6.8 kg",
+    load: "25 kg",
+    brake: { zh: "后轮脚刹", en: "Rear wheel foot brake", ru: "Ножной тормоз на задних колёсах" },
+    gearing: { zh: "手推", en: "Push handle", ru: "Ручное управление" },
+    fork: { zh: "前轮万向转动", en: "Swivel front wheels", ru: "Поворотные передние колёса" },
+    tire: { zh: "前轮小轮 + 加大后轮", en: "Small front wheels + larger rear wheels", ru: "Малые передние и увеличенные задние колёса" },
+    carton: "62 × 49 × 34 cm",
+    cbm: "0.103 m³",
+    pcs40hq: { zh: "550 台", en: "550 pcs", ru: "550 шт." },
+    moq: { zh: "50 台 / 款", en: "50 pcs / model", ru: "50 шт. / модель" },
+    keyStats: [
+      { value: { zh: "9–36 个月", en: "9–36 months", ru: "9–36 мес." }, label: { zh: "适用年龄", en: "Rider age", ru: "Возраст" } },
+      { value: "6.8 kg", label: { zh: "整车重量", en: "Weight", ru: "Вес" } },
+      { value: "25 kg", label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" } }
+    ],
+    stageMeta: { zh: "四轮手推 / 9–36 个月 / 可折叠车架", en: "4-wheel push trike / 9–36 months / folding frame", ru: "4-колёсная велоколяска / 9–36 мес. / складная рама" },
+    tableSpec: { zh: "四轮手推 / 五点式安全带 / 6.8 kg", en: "4-wheel push / 5-point harness / 6.8 kg", ru: "4 колеса / ремни 5 точек / 6,8 кг" },
+    caption: { zh: "样机实拍 · ", en: "Sample photo · ", ru: "Фото образца · " },
+    views: [
+      { label: { zh: "侧面", en: "Side", ru: "Сбоку" }, tf: "none" },
+      { label: { zh: "遮阳篷与座椅", en: "Canopy & seat", ru: "Капюшон и сиденье" }, tf: "translate(0%, 26%) scale(1.8)" },
+      { label: { zh: "车轮与置物篮", en: "Wheels & basket", ru: "Колёса и корзина" }, tf: "translate(0%, -28%) scale(1.8)" }
+    ],
+    specGroups: [
+      {
+        title: { zh: "尺寸与车架", en: "Size & frame", ru: "Размеры и рама" },
+        rows: [
+          { label: { zh: "展开尺寸", en: "Unfolded size", ru: "Размер в разложенном виде" }, value: { zh: "约 92 × 48 × 101 cm", en: "Approx. 92 × 48 × 101 cm", ru: "Ок. 92 × 48 × 101 см" } },
+          { label: { zh: "折叠尺寸", en: "Folded size", ru: "Размер в сложенном виде" }, value: { zh: "约 60 × 46 × 31 cm", en: "Approx. 60 × 46 × 31 cm", ru: "Ок. 60 × 46 × 31 см" } },
+          { label: { zh: "车架", en: "Frame", ru: "Рама" }, value: { zh: "可折叠车架", en: "Folding frame", ru: "Складная рама" } },
+          { label: { zh: "适用年龄", en: "Rider age", ru: "Возраст райдера" }, value: { zh: "9–36 个月", en: "9–36 months", ru: "9–36 мес." } },
+          { label: { zh: "整车重量", en: "Weight", ru: "Вес" }, value: "6.8 kg" },
+          { label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" }, value: "25 kg" }
+        ]
+      },
+      {
+        title: { zh: "配置与颜色", en: "Equipment & colours", ru: "Оснащение и цвета" },
+        rows: [
+          { label: { zh: "安全防护", en: "Safety", ru: "Безопасность" }, value: { zh: "五点式安全带 + 环形安全护栏", en: "5-point harness + safety bar", ru: "Ремни на 5 точек + дуга безопасности" } },
+          { label: { zh: "餐盘", en: "Tray", ru: "Столик" }, value: { zh: "可拆卸前餐盘", en: "Removable front tray", ru: "Съёмный передний столик" } },
+          { label: { zh: "推把", en: "Push handle", ru: "Ручка для толкания" }, value: { zh: "T 型推把", en: "T-bar push handle", ru: "Т-образная ручка" } },
+          { label: { zh: "车轮", en: "Wheels", ru: "Колёса" }, value: { zh: "前轮万向转动，后轮加大并带脚刹", en: "Swivel front wheels; larger rear wheels with foot brake", ru: "Поворотные передние колёса; увеличенные задние с ножным тормозом" } },
+          { label: { zh: "收纳", en: "Storage", ru: "Хранение" }, value: { zh: "座下置物篮 + 脚踏", en: "Under-seat basket + footrest", ru: "Корзина под сиденьем + подножка" } },
+          { label: { zh: "颜色", en: "Colours", ru: "Цвета" }, value: { zh: "云朵白（无篷）/ 樱花粉（带遮阳篷）/ 松果绿（带遮阳篷）", en: "Cloud White (no canopy) / Sakura Pink (with canopy) / Pine Green (with canopy)", ru: "Облачно-белый (без капюшона) / Розовый сакуры (с капюшоном) / Хвойно-зелёный (с капюшоном)" } }
+        ]
+      }
+    ],
+    logiRows: [
+      { label: { zh: "外箱尺寸", en: "Carton size", ru: "Размер коробки" }, value: "62 × 49 × 34 cm" },
+      { label: { zh: "单箱体积", en: "Carton volume", ru: "Объём коробки" }, value: "0.103 m³" },
+      { label: { zh: "40HQ 装载", en: "Units per 40HQ", ru: "Штук в 40HQ" }, value: { zh: "550 台", en: "550 pcs", ru: "550 шт." }, pcs: true },
+      { label: { zh: "起订量", en: "MOQ", ru: "MOQ" }, value: { zh: "50 台 / 款", en: "50 pcs / model", ru: "50 шт. / модель" } }
+    ],
+    features: [
+      { zh: "T 型推把，推行省力", en: "T-bar push handle", ru: "Т-образная ручка для толкания" },
+      { zh: "五点式安全带与环形安全护栏", en: "5-point harness & safety bar", ru: "Ремни на 5 точек и дуга безопасности" },
+      { zh: "可拆卸前餐盘", en: "Removable front tray", ru: "Съёмный передний столик" },
+      { zh: "前轮万向转动，后轮加大并带脚刹", en: "Swivel front wheels; larger rear wheels with foot brake", ru: "Поворотные передние колёса; увеличенные задние с ножным тормозом" },
+      { zh: "座下置物篮与脚踏", en: "Under-seat basket & footrest", ru: "Корзина под сиденьем и подножка" },
+      { zh: "车架可折叠，三色可选", en: "Folding frame, three colours", ru: "Складная рама, три цвета" }
+    ],
+    options: [
+      { zh: "遮阳篷配置可选（云朵白样机无篷）", en: "Canopy optional (Cloud White sample has none)", ru: "Капюшон опционально (у облачно-белого образца его нет)" },
+      { zh: "车架与布套配色定制", en: "Custom frame & fabric colours", ru: "Индивидуальные цвета рамы и ткани" },
+      { zh: "替换样机“Baby Qiao”标识为客户品牌", en: "Replace sample Baby Qiao branding with your logo", ru: "Замена маркировки Baby Qiao на ваш логотип" },
+      { zh: "彩盒与品牌包装", en: "Colour box & branded packing", ru: "Цветная коробка и брендированная упаковка" }
+    ]
+  },
+  {
+    id: "kr-lg01",
+    code: "KR-LG01",
+    category: "suitcase",
+    type: "suitcase",
+    featured: true,
+    photo: "assets/img/kr-lg01-lime.jpg",
+    photoBg: "#f9fdfc",
+    badge: { zh: "新款实拍", en: "New arrival", ru: "Новинка" },
+    name: { zh: "20 寸遛娃行李箱", en: "20-Inch Ride-On Suitcase", ru: "Детский чемодан-каталка 20 дюймов" },
+    tagline: { zh: "能坐、能滑、能装的 20 寸行李箱", en: "A seat, a ride and a 20-inch suitcase in one", ru: "Сиденье, каталка и чемодан 20 дюймов в одном" },
+    summary: {
+      zh: "20 寸青柠绿与白色硬壳遛娃行李箱：箱顶配坐垫，孩子可跨坐滑行；银色多档伸缩 T 型拉杆、前部儿童扶手，底部 4 组万向轮（双排脚轮与带字母图案的大轮）。ABS 硬壳配样机线稿印花，“BABY QIAO”为样机图案，量产可换为客户品牌或图稿。适合 3–8 岁，承重 50 kg。",
+      en: "A 20-inch lime-green and white hard-shell ride-on suitcase: top seat pad for kids to sit and scoot along, silver multi-stage telescopic T-handle, front child handrail, and four sets of spinner wheels (dual casters plus large logo-hub wheels). ABS shell with sample line-art print — the BABY QIAO artwork can be replaced with your own brand. For ages 3–8, 50 kg load.",
+      ru: "Жёсткий детский чемодан-каталка 20 дюймов в лаймовом и белом цвете: подушка-сиденье сверху, чтобы ребёнок мог сидеть и ехать; серебристая телескопическая Т-ручка с несколькими фиксациями, передний детский поручень и 4 блока поворотных колёс (парные ролики и большие колёса с логотипом). Корпус ABS с принтом-лайн-артом образца — надпись BABY QIAO можно заменить на ваш бренд. Для детей 3–8 лет, нагрузка 50 кг."
+    },
+    color: "#C9DC32",
+    colors: [
+      { hex: "#C9DC32", zh: "青柠绿", en: "Lime Green", ru: "Лаймовый", photo: "assets/img/kr-lg01-lime.jpg" }
+    ],
+    wheel: "20 寸",
+    frame: { zh: "ABS 硬壳", en: "ABS hard shell", ru: "Жёсткий корпус ABS" },
+    age: { zh: "3–8 岁", en: "3–8 years", ru: "3–8 лет" },
+    height: { zh: "95–135 cm", en: "95–135 cm", ru: "95–135 см" },
+    weight: "4.6 kg",
+    load: "50 kg",
+    brake: { zh: "无（滑行/推行）", en: "None (ride-on / push)", ru: "Нет (катание / везение)" },
+    gearing: { zh: "无", en: "N/A", ru: "Нет" },
+    fork: { zh: "—", en: "—", ru: "—" },
+    tire: { zh: "4 组万向轮（双排脚轮 + 大号轮毂）", en: "4 spinner wheel sets (dual casters + large hubs)", ru: "4 блока поворотных колёс (парные ролики + большие)" },
+    carton: "46 × 29 × 60 cm",
+    cbm: "0.080 m³",
+    pcs40hq: { zh: "700 件", en: "700 pcs", ru: "700 шт." },
+    moq: { zh: "100 件 / 款", en: "100 pcs / model", ru: "100 шт. / модель" },
+    keyStats: [
+      { value: { zh: "20 英寸", en: "20-inch", ru: "20 дюймов" }, label: { zh: "箱体尺寸", en: "Suitcase size", ru: "Размер чемодана" } },
+      { value: "4.6 kg", label: { zh: "箱体重量", en: "Weight", ru: "Вес" } },
+      { value: "50 kg", label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" } }
+    ],
+    stageMeta: { zh: "20 寸硬壳行李箱 / 3–8 岁 / 承重 50 kg", en: "20-inch hard-shell suitcase / ages 3–8 / 50 kg load", ru: "Жёсткий чемодан 20 дюймов / 3–8 лет / нагрузка 50 кг" },
+    tableSpec: { zh: "20 寸 / 可坐滑行 / 4 组万向轮 / 4.6 kg", en: "20-inch / ride-on / 4 spinner sets / 4.6 kg", ru: "20 дюймов / каталка / 4 блока колёс / 4,6 кг" },
+    caption: { zh: "样机实拍 · ", en: "Sample photo · ", ru: "Фото образца · " },
+    views: [
+      { label: { zh: "侧面", en: "Side", ru: "Сбоку" }, tf: "none" },
+      { label: { zh: "拉杆与坐垫", en: "Handle & seat", ru: "Ручка и сиденье" }, tf: "translate(0%, 28%) scale(1.8)" },
+      { label: { zh: "轮组", en: "Wheels", ru: "Колёса" }, tf: "translate(0%, -34%) scale(2)" }
+    ],
+    specGroups: [
+      {
+        title: { zh: "尺寸与箱体", en: "Size & shell", ru: "Размеры и корпус" },
+        rows: [
+          { label: { zh: "箱体尺寸", en: "Suitcase size", ru: "Размер чемодана" }, value: { zh: "20 英寸", en: "20-inch", ru: "20 дюймов" } },
+          { label: { zh: "外壳", en: "Shell", ru: "Корпус" }, value: { zh: "ABS 硬壳（青柠绿 + 白色印花）", en: "ABS hard shell (lime green + white print)", ru: "Жёсткий корпус ABS (лаймовый + белый принт)" } },
+          { label: { zh: "拉杆", en: "Pull handle", ru: "Телескопическая ручка" }, value: { zh: "银色多档伸缩 T 型拉杆", en: "Silver multi-stage telescopic T-handle", ru: "Серебристая телескопическая Т-ручка" } },
+          { label: { zh: "适用年龄", en: "Rider age", ru: "Возраст райдера" }, value: { zh: "3–8 岁", en: "3–8 years", ru: "3–8 лет" } },
+          { label: { zh: "箱体重量", en: "Weight", ru: "Вес" }, value: { zh: "约 4.6 kg", en: "Approx. 4.6 kg", ru: "Ок. 4,6 кг" } },
+          { label: { zh: "最大承重", en: "Max load", ru: "Макс. нагрузка" }, value: "50 kg" }
+        ]
+      },
+      {
+        title: { zh: "配置", en: "Equipment", ru: "Оснащение" },
+        rows: [
+          { label: { zh: "坐垫", en: "Seat pad", ru: "Сиденье" }, value: { zh: "箱顶坐垫", en: "Top seat pad", ru: "Подушка-сиденье сверху" } },
+          { label: { zh: "扶手", en: "Child handrail", ru: "Поручень" }, value: { zh: "前部儿童扶手", en: "Front child handrail", ru: "Передний детский поручень" } },
+          { label: { zh: "轮组", en: "Wheels", ru: "Колёса" }, value: { zh: "4 组万向轮（双排脚轮 + 大号字母轮毂）", en: "4 spinner wheel sets (dual casters + large logo-hub wheels)", ru: "4 блока поворотных колёс (парные ролики + большие колёса с логотипом)" } },
+          { label: { zh: "内衬", en: "Lining", ru: "Подкладка" }, value: { zh: "拉链内衬（颜色可定制）", en: "Zipped lining (colour customisable)", ru: "Подкладка на молнии (цвет на выбор)" } },
+          { label: { zh: "印花", en: "Print", ru: "Принт" }, value: { zh: "样机线稿印花（可替换）", en: "Sample line-art print (replaceable)", ru: "Принт-лайн-арт образца (заменяемый)" } }
+        ]
+      }
+    ],
+    logiRows: [
+      { label: { zh: "外箱尺寸", en: "Carton size", ru: "Размер коробки" }, value: "46 × 29 × 60 cm" },
+      { label: { zh: "单箱体积", en: "Carton volume", ru: "Объём коробки" }, value: "0.080 m³" },
+      { label: { zh: "40HQ 装载", en: "Units per 40HQ", ru: "Штук в 40HQ" }, value: { zh: "700 件", en: "700 pcs", ru: "700 шт." }, pcs: true },
+      { label: { zh: "起订量", en: "MOQ", ru: "MOQ" }, value: { zh: "100 件 / 款", en: "100 pcs / model", ru: "100 шт. / модель" } }
+    ],
+    features: [
+      { zh: "箱顶坐垫，可跨坐滑行", en: "Top seat pad for ride-on play", ru: "Подушка сверху — можно сидеть и ехать" },
+      { zh: "银色多档伸缩 T 型拉杆", en: "Silver multi-stage telescopic T-handle", ru: "Серебристая телескопическая Т-ручка" },
+      { zh: "前部儿童扶手，抓握更稳", en: "Front child handrail", ru: "Передний детский поручень" },
+      { zh: "4 组万向轮，转向灵活", en: "4 sets of spinner wheels", ru: "4 блока поворотных колёс" },
+      { zh: "ABS 硬壳，青柠绿撞色白色箱面", en: "ABS hard shell in lime green & white", ru: "Жёсткий корпус ABS: лаймовый и белый" },
+      { zh: "样机线稿印花，可按品牌定制", en: "Sample line-art print, customisable", ru: "Принт образца — можно заменить на ваш" }
+    ],
+    options: [
+      { zh: "外壳颜色与印花替换（含“BABY QIAO”样机图案）", en: "Custom shell colour & print (replaces sample BABY QIAO artwork)", ru: "Индивидуальный цвет и принт корпуса (вместо образца BABY QIAO)" },
+      { zh: "内衬与拉链配色", en: "Lining & zipper colours", ru: "Цвета подкладки и молний" },
+      { zh: "坐垫颜色", en: "Seat pad colour", ru: "Цвет подушки-сиденья" },
+      { zh: "彩盒与防尘袋", en: "Colour box & dust bag", ru: "Цветная коробка и чехол от пыли" }
     ]
   }
 ];

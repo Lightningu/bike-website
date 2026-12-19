@@ -34,26 +34,31 @@
     const apply = () => {
       if (!img.naturalWidth || !img.naturalHeight) return;
       const ratio = img.naturalWidth / img.naturalHeight;
-      stage.style.aspectRatio = Math.max(0.95, Math.min(1.5, ratio)).toFixed(3);
+      stage.style.aspectRatio = Math.max(0.65, Math.min(1.5, ratio)).toFixed(3);
     };
     if (img.complete && img.naturalWidth) apply();
     else img.addEventListener("load", apply);
   }
 
   function views() {
+    // Products with non-bike framing (scooter, push trike, suitcase) bring
+    // their own detail views in data.js.
+    if (Array.isArray(product.views) && product.views.length) {
+      return product.views.map((v) => ({ label: L(v.label), tf: v.tf || "none" }));
+    }
     // Real photos are a single side view, so the detail views zoom into the
     // matching region of the photo instead of the SVG's illustration crops.
     if (hasPhoto()) {
       return [
-        { label: t("侧面", "Side"), tf: "none" },
-        { label: t("传动", "Drivetrain"), tf: "translate(8%, -42%) scale(2)" },
-        { label: t("车头", "Front end"), tf: "translate(-37%, 20%) scale(1.7)" }
+        { label: t("侧面", "Side", "Сбоку"), tf: "none" },
+        { label: t("传动", "Drivetrain", "Трансмиссия"), tf: "translate(8%, -42%) scale(2)" },
+        { label: t("车头", "Front end", "Передняя часть"), tf: "translate(-37%, 20%) scale(1.7)" }
       ];
     }
     return [
-      { label: t("侧面", "Side"), tf: "none" },
-      { label: t("传动", "Drivetrain"), tf: "translate(-12%, 10%) scale(1.9)" },
-      { label: t("车头", "Front end"), tf: "translate(16%, 4%) scale(1.7)" }
+      { label: t("侧面", "Side", "Сбоку"), tf: "none" },
+      { label: t("传动", "Drivetrain", "Трансмиссия"), tf: "translate(-12%, 10%) scale(1.9)" },
+      { label: t("车头", "Front end", "Передняя часть"), tf: "translate(16%, 4%) scale(1.7)" }
     ];
   }
 
@@ -74,8 +79,8 @@
     stage.style.aspectRatio = "";
     stage.innerHTML = `<div class="stage-art" style="transform:${view.tf}">${art()}</div>`;
     if (photo) fitPhotoStage();
-    $("pd-cap").textContent = t("棚拍样车 · ", "Studio sample · ") + view.label;
-    $("pd-meta").textContent = `${product.wheel} / ${L(product.gearing).toUpperCase()} / ${L(product.brake).toUpperCase()}`;
+    $("pd-cap").textContent = (L(product.caption) || t("棚拍样车 · ", "Studio sample · ", "Студийный образец · ")) + view.label;
+    $("pd-meta").textContent = L(product.stageMeta) || `${product.wheel} / ${L(product.gearing).toUpperCase()} / ${L(product.brake).toUpperCase()}`;
 
     const thumbs = $("pd-thumbs");
     thumbs.innerHTML = views().map((v, i) => `<button class="thumb${i === viewIndex ? " active" : ""}${photo ? " has-photo" : ""}" type="button" data-view="${i}" aria-pressed="${i === viewIndex}"${photo ? ` style="--photo-bg:${escapeAttr(bg)}"` : ""}>
@@ -100,20 +105,28 @@
     $("pd-tagline").textContent = L(product.tagline);
     $("pd-summary").textContent = L(product.summary);
 
-    $("pd-stats").innerHTML = `
-      <div><b>${product.wheel}</b><span>${t("轮径", "Wheel")}</span></div>
-      <div><b>${L(product.gearing)}</b><span>${t("变速", "Drivetrain")}</span></div>
-      <div><b>${product.weight}</b><span>${t("整车重量", "Weight")}</span></div>`;
+    const stats = Array.isArray(product.keyStats) && product.keyStats.length
+      ? product.keyStats
+      : [
+          { value: product.wheel, label: SPEC_LABELS.wheel },
+          { value: product.gearing, label: { zh: "变速", en: "Drivetrain", ru: "Трансмиссия" } },
+          { value: product.weight, label: { zh: "整车重量", en: "Weight", ru: "Вес" } }
+        ];
+    $("pd-stats").innerHTML = stats.map((s) =>
+      `<div><b>${L(s.value)}</b><span>${L(s.label)}</span></div>`).join("");
 
     $("pd-swatches").innerHTML = product.colors.map((c, i) =>
       `<button class="sw${i === colorIndex ? " active" : ""}" type="button" data-color="${i}" aria-pressed="${i === colorIndex}">
         <span class="dot" style="background:${c.hex}"></span><span>${L(c)}</span>
       </button>`
     ).join("");
+    const nColors = product.colors.length;
     $("pd-color-status").textContent = t(
-      `当前展示：${L(color())}。量产可选 ${product.colors.length} 色，支持按单定制。`,
-      `Showing ${L(color())}. ${product.colors.length} production colours; custom paint available.`,
-      `Показан ${L(color())}. Серийных цветов: ${product.colors.length}; возможна индивидуальная окраска.`
+      `当前展示：${L(color())}。量产可选 ${nColors} 色，支持按单定制。`,
+      nColors === 1
+        ? `Showing ${L(color())}. 1 production colour; custom colours available.`
+        : `Showing ${L(color())}. ${nColors} production colours; custom colours available.`,
+      `Показан ${L(color())}. Серийных цветов: ${nColors}; возможна индивидуальная окраска.`
     );
     $("pd-swatches").querySelectorAll("[data-color]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -132,8 +145,26 @@
         `Здравствуйте, BANGZAI! Хочу узнать цену и схему загрузки для ${product.code} ${L(product.name)}.`)
     )}`;
     $("pd-mail").href = `mailto:${SITE.email}?subject=${encodeURIComponent(product.code + " inquiry")}`;
+    const setNum = (id, text) => {
+      const el = $(id);
+      if (!el) return;
+      const num = el.querySelector(".num");
+      if (num) num.textContent = text;
+    };
+    if ($("pd-wa-1")) {
+      $("pd-wa-1").href = `https://wa.me/${SITE.whatsapp}`;
+      setNum("pd-wa-1", SITE.phone);
+    }
     $("pd-phone").href = `tel:${SITE.phoneHref}`;
-    $("pd-phone").lastChild.textContent = " " + SITE.phone;
+    setNum("pd-phone", SITE.phone);
+    if ($("pd-phone2") && SITE.phone2) {
+      if ($("pd-wa-2") && SITE.whatsapp2) {
+        $("pd-wa-2").href = `https://wa.me/${SITE.whatsapp2}`;
+        setNum("pd-wa-2", SITE.phone2);
+      }
+      $("pd-phone2").href = `tel:${SITE.phone2Href}`;
+      setNum("pd-phone2", SITE.phone2);
+    }
 
     $("pd-model-field").value = product.code;
     $("pd-model-chip").textContent = `${product.code} · ${L(product.name)}`;
@@ -141,19 +172,31 @@
 
   function renderSpecs() {
     const rows = (keys) => keys.map((k) => `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
-    $("spec-grid").innerHTML = `
-      <div class="spec-group"><h4>${t("尺寸与车架", "Size & frame")}</h4><dl class="spec-rows">${rows(["wheel", "frame", "age", "height", "weight", "load"])}</dl></div>
-      <div class="spec-group"><h4>${t("配置", "Equipment")}</h4><dl class="spec-rows">${rows(["brake", "gearing", "fork", "tire"])}</dl></div>`;
+    if (Array.isArray(product.specGroups) && product.specGroups.length) {
+      $("spec-grid").innerHTML = product.specGroups.map((g) =>
+        `<div class="spec-group"><h4>${L(g.title)}</h4><dl class="spec-rows">${g.rows.map((r) =>
+          `<div class="spec-row"><dt>${L(r.label)}</dt><dd>${L(r.value)}</dd></div>`).join("")}</dl></div>`).join("");
+    } else {
+      $("spec-grid").innerHTML = `
+        <div class="spec-group"><h4>${t("尺寸与车架", "Size & frame", "Размеры и рама")}</h4><dl class="spec-rows">${rows(["wheel", "frame", "age", "height", "weight", "load"])}</dl></div>
+        <div class="spec-group"><h4>${t("配置", "Equipment", "Оснащение")}</h4><dl class="spec-rows">${rows(["brake", "gearing", "fork", "tire"])}</dl></div>`;
+    }
 
     $("pd-features").innerHTML = product.features.map((f) =>
       `<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${L(f)}</li>`).join("");
     $("pd-options").innerHTML = product.options.map((o) => `<span class="chip">${L(o)}</span>`).join("");
 
+    const hasLogiRows = Array.isArray(product.logiRows) && product.logiRows.length;
     const logi = ["carton", "cbm", "pcs40hq", "moq"];
-    $("pd-logi-rows").innerHTML = logi.map((k) =>
-      `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
-    $("pd-pcs").textContent = String(L(product.pcs40hq) || product.pcs40hq)
-      .replace(/\s*(台|pcs|шт\.?)$/i, "").trim();
+    $("pd-logi-rows").innerHTML = hasLogiRows
+      ? product.logiRows.map((r) => `<div class="spec-row"><dt>${L(r.label)}</dt><dd>${L(r.value)}</dd></div>`).join("")
+      : logi.map((k) => `<div class="spec-row"><dt>${L(SPEC_LABELS[k])}</dt><dd>${L(product[k]) || product[k]}</dd></div>`).join("");
+    let pcsVal = String(L(product.pcs40hq) || product.pcs40hq || "");
+    if (hasLogiRows) {
+      const pcsRow = product.logiRows.find((r) => r.pcs) || product.logiRows.find((r) => L(r.label) === L(SPEC_LABELS.pcs40hq));
+      if (pcsRow) pcsVal = String(L(pcsRow.value) || pcsRow.value || "");
+    }
+    $("pd-pcs").textContent = pcsVal.replace(/\s*(台|件|只|pcs|шт\.?)$/i, "").trim();
   }
 
   function cartonSVG(p) {
