@@ -54,12 +54,9 @@ const SITE = {
   brandZh: "棒仔",
   company: { zh: "平乡县棒仔儿童玩具有限公司", en: "Pingxiang County Bangzai Children's Toys Co., Ltd.", ... },
   email: "sales@bangzaibike.com",
-  phone: "+86 177 3193 7636",
-  phoneHref: "+8617731937636",
-  whatsapp: "8617731937636",
-  phone2: "+86 134 0015 7377",
-  phone2Href: "+8613400157377",
-  whatsapp2: "8613400157377",
+  phone: "+86 134 0015 7377",
+  phoneHref: "+8613400157377",
+  whatsapp: "8613400157377",
   address: { zh: "中国河北省邢台市平乡县", ... },
   stats: { models: 17, sizeRange: "12–26″", monthly: "8,000" },
   ...
@@ -70,19 +67,22 @@ const SITE = {
 
 ### 联系信息现状
 
-域名 `bangzaibike.com` 已绑定 Cloudflare，邮箱 `sales@bangzaibike.com` 通过 Cloudflare Email Routing 转发到 `3887851541@qq.com`（已验证并生效）。
+域名 `bangzaibike.com` 已绑定 Cloudflare，邮箱 `sales@bangzaibike.com` 通过 Cloudflare Email Routing 转发到 `1107838928@qq.com`（已验证并生效）。
 
-- 电话 1 / WhatsApp 1：`+86 177 3193 7636`（`tel:+8617731937636`，`wa.me/8617731937636`）
-- 电话 2 / WhatsApp 2：`+86 134 0015 7377`（`tel:+8613400157377`，`wa.me/8613400157377`）
-- 两个号码均已开通 WhatsApp，页面中每个号码与各自的 WhatsApp 链接一一配对，并带明确标注：全站页脚、首页、关于页、产品页联系块依次显示「公司邮箱 / 手机号 1 / WhatsApp 1 / 手机号 2 / WhatsApp 2」；联系页以「WhatsApp / 手机号 / 公司邮箱」分行标注（每栏两个号码按相同顺序排列）。
-- 标注文案已内置三语：中文「公司邮箱 / 手机号 1 / WhatsApp 1 / 手机号 2 / WhatsApp 2」，英文「Company email / Mobile 1 / WhatsApp 1 / Mobile 2 / WhatsApp 2」，俄文「Корпоративная почта / Мобильный 1 / WhatsApp 1 / Мобильный 2 / WhatsApp 2」；联系页栏目标题走 `ru.js` 的「公司邮箱」「手机号」两条词条。
-- 主 WhatsApp 按钮（悬浮按钮、详情页询盘按钮、提交成功提示）默认使用号码 1（`SITE.whatsapp`）。
+询盘表单（Web3Forms）的收件邮箱与 Access Key 绑定，当前 Access Key `6da1b0cc-341b-4956-ac97-e4b971960c2a` 对应的收件邮箱同样为 `1107838928@qq.com`；收件邮箱在 Web3Forms 后台设置，网站代码中不存储收件邮箱。
+
+> 网站两条收信路径（表单询盘与 `sales@` 来信）现统一汇总到 `1107838928@qq.com`；旧地址 `3887851541@qq.com`、`2814140276@qq.com` 已不再使用。
+
+- 唯一对外手机号 / WhatsApp：`+86 134 0015 7377`（拨号 `tel:+8613400157377`，WhatsApp `wa.me/8613400157377`）。原号码 `17731937636` 已从网站全部移除。
+- 全站页脚、首页、关于页、产品页联系块依次显示「公司邮箱 / 手机号 / WhatsApp」，联系页以「WhatsApp / 手机号 / 公司邮箱」分行标注。
+- 所有 WhatsApp 入口（右下角悬浮按钮、详情页询盘按钮、提交成功提示中的 WhatsApp 链接、联系页 WhatsApp 行）均跳转该号码的 `wa.me/8613400157377`。
+- 标注文案已内置三语：中文「公司邮箱 / 手机号 / WhatsApp」，英文「Company email / Mobile / WhatsApp」，俄文「Корпоративная почта / Мобильный / WhatsApp」；联系页栏目标题走 `ru.js` 的「公司邮箱」「手机号」两条词条。
 - 地址统一写到县级：`中国河北省邢台市平乡县`（英 `Pingxiang County, Xingtai, Hebei, China`，俄 `уезд Пинсян, Синтай, Хэбэй, Китай`）
-- 电话、WhatsApp、地址已写入 `assets/js/data.js` 的 `SITE`（`index.html`、`product.html`、`about.html`、`contact.html`、`assets/js/site.js` 页脚、`assets/js/product.js` 详情页联系块）；以后修改号码请同步搜索替换对应写法（`+86 177 3193 7636` / `+8617731937636` / `8617731937636` 与 `+86 134 0015 7377` / `+8613400157377`）。
+- 手机号、WhatsApp、邮箱、地址写入 `assets/js/data.js` 的 `SITE`（`phone` / `phoneHref` / `whatsapp` / `email`），并同步出现在 `index.html`、`product.html`、`about.html`、`contact.html`；`assets/js/site.js` 的页脚与悬浮 WhatsApp 按钮、`assets/js/product.js` 的详情页联系块会读取 `SITE` 自动填充。以后改号码请全站搜索 `+86 134 0015 7377`、`+8613400157377`、`8613400157377` 三种写法。首页表单 WhatsApp 输入框示例为通用格式 `+86 138 0000 0000`，与真实号码无关。
 
 其他需要核对的内容：
 
-- Web3Forms 收件邮箱：确认提交测试询盘确实送达 `sales@bangzaibike.com`（或其转发邮箱）
+- Web3Forms 收件邮箱：确认提交测试询盘确实送达 `1107838928@qq.com`（与当前 Access Key 绑定）
 - `about.html` 中的工厂数据（2009、2,000 m²、2 条线、8,000 件/月产能、20+ 市场）
 - `why-us.html` 与 `process.html` 中的起订量（按产品线）、交期、付款方式、港口
 - `faq.html` 中的认证、质保与备件比例
@@ -270,7 +270,8 @@ bikeword(product.pcs40hq);   // bike-art.js，用于 pcs40hq 这类混合字段
 表单通过 **Web3Forms** 直接提交，无需后端服务器：
 
 - 接口：`https://api.web3forms.com/submit`（POST）
-- Access Key：`5ecfb5ee-8256-4426-9413-4a8804188a34`
+- Access Key：`6da1b0cc-341b-4956-ac97-e4b971960c2a`
+- 收件邮箱：`1107838928@qq.com`（在 Web3Forms 后台随账号 / Access Key 绑定，前端代码中不出现）
 - 必填：姓名 `name`、邮箱 `email`、留言 `message`
 - 可选：`whatsapp`、`country`、`model`、`quantity`
 - 附带字段：`subject`（自动按国家 / 车型生成）、`from_name`、`replyto`（访客邮箱）、`source`（来源页面）、`botcheck`（隐藏反垃圾字段）
