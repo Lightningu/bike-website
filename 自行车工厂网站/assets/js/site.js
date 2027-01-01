@@ -147,10 +147,8 @@
               <li><span data-zh="${SITE.company.zh}" data-en="${SITE.company.en}" data-ru="${SITE.company.ru}">${SITE.company.zh}</span></li>
               <li><span data-zh="${SITE.address.zh}" data-en="${SITE.address.en}" data-ru="${SITE.address.ru}">${SITE.address.zh}</span></li>
               <li><span data-zh="公司邮箱：" data-en="Company email: " data-ru="Корпоративная почта: ">公司邮箱：</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-              <li><span data-zh="手机号 1：" data-en="Mobile 1: " data-ru="Мобильный 1: ">手机号 1：</span><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li>
-              <li><span data-zh="WhatsApp 1：" data-en="WhatsApp 1: " data-ru="WhatsApp 1: ">WhatsApp 1：</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phone}</a></li>
-              <li><span data-zh="手机号 2：" data-en="Mobile 2: " data-ru="Мобильный 2: ">手机号 2：</span><a href="tel:${SITE.phone2Href}">${SITE.phone2}</a></li>
-              <li><span data-zh="WhatsApp 2：" data-en="WhatsApp 2: " data-ru="WhatsApp 2: ">WhatsApp 2：</span><a href="https://wa.me/${SITE.whatsapp2}" target="_blank" rel="noopener">${SITE.phone2}</a></li>
+              <li><span data-zh="手机号：" data-en="Mobile: " data-ru="Мобильный: ">手机号：</span><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li>
+              <li><span data-zh="WhatsApp：" data-en="WhatsApp: " data-ru="WhatsApp: ">WhatsApp：</span><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phone}</a></li>
             </ul>
           </div>
         </div>
@@ -300,7 +298,7 @@
 
   /* ---------------- inquiry forms (Web3Forms) ---------------- */
   const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-  const FORM_ACCESS_KEY = "5ecfb5ee-8256-4426-9413-4a8804188a34";
+  const FORM_ACCESS_KEY = "6da1b0cc-341b-4956-ac97-e4b971960c2a";
 
   function setFormStatus(status, html, kind) {
     if (!status) return;

@@ -29,12 +29,9 @@ const SITE = {
     en: "Pingxiang County, Xingtai, Hebei, China",
     ru: "уезд Пинсян, Синтай, Хэбэй, Китай"
   },
-  phone: "+86 177 3193 7636",
-  phoneHref: "+8617731937636",
-  whatsapp: "8617731937636",        // 与 phone 同一号码；国际格式：国家码 + 号码，无 + 与空格
-  phone2: "+86 134 0015 7377",
-  phone2Href: "+8613400157377",
-  whatsapp2: "8613400157377",       // 与 phone2 同一号码
+  phone: "+86 134 0015 7377",
+  phoneHref: "+8613400157377",
+  whatsapp: "8613400157377",        // 与 phone 同一号码；国际格式：国家码 + 号码，无 + 与空格
   email: "sales@bangzaibike.com",   // Cloudflare Email Routing 转发邮箱
   hours: {
     zh: "周一至周六 08:30 – 18:00（北京时间）",

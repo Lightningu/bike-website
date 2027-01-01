@@ -157,14 +157,6 @@
     }
     $("pd-phone").href = `tel:${SITE.phoneHref}`;
     setNum("pd-phone", SITE.phone);
-    if ($("pd-phone2") && SITE.phone2) {
-      if ($("pd-wa-2") && SITE.whatsapp2) {
-        $("pd-wa-2").href = `https://wa.me/${SITE.whatsapp2}`;
-        setNum("pd-wa-2", SITE.phone2);
-      }
-      $("pd-phone2").href = `tel:${SITE.phone2Href}`;
-      setNum("pd-phone2", SITE.phone2);
-    }
 
     $("pd-model-field").value = product.code;
     $("pd-model-chip").textContent = `${product.code} · ${L(product.name)}`;
